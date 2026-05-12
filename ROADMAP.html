@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Implementation roadmap for the Nisaba HTML Hub — design philosophy, architecture, conventions, and three-session execution plan.">
+<title>Nisaba HTML Hub — Implementation Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:        #c9a44a;
+    --gold-bright: #ffd86b;
+    --gold-soft:   rgba(201, 164, 74, 0.55);
+    --gold-faint:  rgba(201, 164, 74, 0.18);
+    --bg:          #0f0a07;
+    --bg-dark:     #0a0604;
+    --bg-card:     rgba(31, 26, 20, 0.85);
+    --ink:         #f3ecd8;
+    --ink-soft:    #c8b88e;
+    --ink-faint:   #8c7d57;
+    --good:        #6fa86b;
+    --bad:         #c25a3c;
+    --accent:      #b87a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    gap: 48px;
+    padding: 48px 32px;
+  }
+  /* === SIDEBAR TOC === */
+  aside.toc {
+    position: sticky;
+    top: 48px;
+    align-self: start;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    padding-right: 16px;
+    border-right: 1px solid var(--gold-faint);
+  }
+  aside.toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  aside.toc ol {
+    list-style: none;
+    counter-reset: toc;
+  }
+  aside.toc li {
+    counter-increment: toc;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  aside.toc li::before {
+    content: counter(toc, decimal-leading-zero) " · ";
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  aside.toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  aside.toc a:hover { color: var(--gold-bright); }
+
+  /* === MAIN === */
+  main { min-width: 0; }
+  .doc-header {
+    border-bottom: 1px solid var(--gold-faint);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--bg);
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 44px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .doc-subtitle {
+    color: var(--ink-soft);
+    font-size: 18px;
+    margin-bottom: 18px;
+  }
+  .doc-meta {
+    color: var(--ink-faint);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 30px;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-top: 56px;
+    margin-bottom: 16px;
+    padding-top: 8px;
+    scroll-margin-top: 32px;
+  }
+  h2 .num {
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    margin-right: 12px;
+    letter-spacing: 0;
+  }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 21px;
+    color: var(--gold-bright);
+    margin-top: 32px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  h4 {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  p { margin-bottom: 14px; max-width: 760px; }
+  ul, ol { margin: 12px 0 14px; padding-left: 22px; max-width: 760px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--gold-bright); font-weight: 600; }
+  em { color: var(--ink-soft); }
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 8px 0 8px 20px;
+    margin: 18px 0;
+    color: var(--ink);
+    font-style: italic;
+    font-size: 17px;
+    max-width: 740px;
+  }
+  blockquote cite {
+    display: block;
+    font-size: 13px;
+    font-style: normal;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg-card);
+    border: 1px solid var(--gold-faint);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--gold-bright);
+  }
+  pre {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg-dark);
+    border: 1px solid var(--gold-soft);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 760px;
+  }
+  pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--ink);
+  }
+  table {
+    width: 100%;
+    max-width: 920px;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    color: var(--gold-bright);
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 2px solid var(--gold-soft);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gold-faint);
+    vertical-align: top;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  td code { font-size: 12px; }
+  .callout {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    max-width: 760px;
+  }
+  .callout.good { border-left-color: var(--good); }
+  .callout.warn { border-left-color: var(--bad); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout-title {
+    color: var(--gold-bright);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+  .good .callout-title { color: var(--good); }
+  .warn .callout-title { color: var(--bad); }
+  .tree {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg-dark);
+    border: 1px solid var(--gold-soft);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    overflow-x: auto;
+    max-width: 760px;
+  }
+  .tree .dir { color: var(--gold-bright); font-weight: 600; }
+  .tree .file { color: var(--ink); }
+  .tree .comment { color: var(--ink-faint); }
+  .tree .new { color: var(--good); }
+  .session-card {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-soft);
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin: 16px 0;
+    max-width: 880px;
+  }
+  .session-card h3 { margin-top: 0; }
+  .session-meta {
+    color: var(--ink-faint);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .session-meta .duration {
+    color: var(--gold-bright);
+    margin-right: 12px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid var(--gold-faint);
+    margin: 56px 0;
+  }
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; padding: 28px 22px; }
+    aside.toc { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--gold-faint); padding-bottom: 24px; padding-right: 0; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; margin-top: 40px; }
+    pre, .tree { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ SIDEBAR TOC ============ -->
+  <aside class="toc">
+    <h2>Roadmap</h2>
+    <ol>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#scope">Scope &amp; non-goals</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#design-system">Design system</a></li>
+      <li><a href="#state">State management</a></li>
+      <li><a href="#conventions">Page conventions</a></li>
+      <li><a href="#content-rules">Content rules</a></li>
+      <li><a href="#quality">Quality gates</a></li>
+      <li><a href="#manifest">Page manifest</a></li>
+      <li><a href="#sessions">Session plan</a></li>
+      <li><a href="#maintenance">Maintenance model</a></li>
+      <li><a href="#migration">MD migration plan</a></li>
+      <li><a href="#future">Future expansions</a></li>
+    </ol>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main>
+
+    <header class="doc-header">
+      <span class="doc-badge">Roadmap · Draft v1.0</span>
+      <h1>Nisaba HTML Hub</h1>
+      <p class="doc-subtitle">Implementation roadmap — design philosophy, architecture, conventions, and three-session execution plan.</p>
+      <p class="doc-meta">2026-05-12 · Aisling Leiva · Effectiveness-first build</p>
+    </header>
+
+    <!-- ===== 1. PHILOSOPHY ===== -->
+    <h2 id="philosophy"><span class="num">01</span>Philosophy</h2>
+
+    <p>The Nisaba HTML Hub is the audience-facing surface of the project. It exists to solve a specific problem: <strong>too much documentation, no audience-correct entry points, no source of truth for "what is this project right now."</strong></p>
+
+    <p>The design thesis comes from Thariq's <em>The Unreasonable Effectiveness of HTML</em> and Derrick's Claude Code workflow argument:</p>
+
+    <blockquote>
+      A Markdown file is a thing your colleague will skim. An HTML file is a thing your colleague will open.
+      <cite>— Derrick (Anthropic, Claude Code team)</cite>
+    </blockquote>
+
+    <p>The deepest claim from the video isn't about format density — it's about <strong>agency</strong>:</p>
+
+    <blockquote>
+      He stopped reading the markdown plans. He would offload work to Claude, get back a wall of text, and he just would not read it. Which meant he was leaving Claude to make every choice. Which is a slow way to lose the plot. The HTML versions, he reads them. He clicks around. He suggests changes. He is back in the loop.
+    </blockquote>
+
+    <p>The Hub exists to keep <strong>Aisling in the loop</strong>. Every artifact in it should be a thing she will <em>open</em>, not skim. Every artifact for an investor / teacher / press contact should be a thing they will <em>open</em>, not skim.</p>
+
+    <p>Token cost is real (HTML costs 2-4× MD to generate) but irrelevant: Claude Opus 4.7's 1M token context window absorbs the difference. The economic argument is settled.</p>
+
+    <!-- ===== 2. SCOPE ===== -->
+    <h2 id="scope"><span class="num">02</span>Scope &amp; non-goals</h2>
+
+    <h3>In scope</h3>
+    <ul>
+      <li><strong>Audience-facing artifacts</strong>: investors, teachers, press, recruiters, cold prospects</li>
+      <li><strong>Project status</strong>: live dashboard Aisling opens every session</li>
+      <li><strong>Pitch &amp; marketing material</strong>: elevator pitches, decks, demo scripts</li>
+      <li><strong>Roadmap visualization</strong>: brand family + product timelines</li>
+      <li><strong>Shared infrastructure</strong>: design tokens, state.json, component CSS</li>
+    </ul>
+
+    <h3>Explicitly NOT in scope</h3>
+    <ul>
+      <li><code>README.md</code> — stays MD (GitHub renders MD as the repo front door)</li>
+      <li><code>CHANGELOG.md</code> — stays MD (git-diff driven, GitHub native)</li>
+      <li>GitHub Release notes — stay MD (Releases page renders MD)</li>
+      <li><code>CLAUDE.md</code> + memory files — stay MD (AI ↔ AI context, format irrelevant)</li>
+      <li><code>DESIGN.md</code> — stays MD (technical reference, occasional git diff)</li>
+    </ul>
+
+    <div class="callout">
+      <p class="callout-title">The actual minimal MD surface</p>
+      <p>After full migration, ~6 file types stay MD. Everything else moves. Listed explicitly so the line doesn't drift.</p>
+    </div>
+
+    <h3>Non-goals (will not build)</h3>
+    <ul>
+      <li>Build step / framework (no React, no Astro, no Next.js — pure HTML+CSS+vanilla JS)</li>
+      <li>CMS / admin UI</li>
+      <li>User accounts or auth</li>
+      <li>Server-side rendering</li>
+      <li>i18n (English-only)</li>
+      <li>Dark/light mode toggle (dark is the brand)</li>
+    </ul>
+
+    <!-- ===== 3. ARCHITECTURE ===== -->
+    <h2 id="architecture"><span class="num">03</span>Architecture</h2>
+
+    <h3>File tree</h3>
+    <div class="tree">
+<span class="dir">nisaba-site/</span>
+  <span class="file">index.html</span>                       <span class="comment"># Landing page (existing public marketing)</span>
+  <span class="file">ROADMAP.html</span>                     <span class="comment"># This document — long-term architecture reference</span>
+
+  <span class="dir new">status/</span>
+    <span class="file new">index.html</span>                     <span class="comment"># Project Status dashboard (for Aisling, Claude, collabs)</span>
+
+  <span class="dir new">hub/</span>                              <span class="comment"># Audience routing</span>
+    <span class="file new">index.html</span>                     <span class="comment"># "Who are you?" router page</span>
+    <span class="file new">investor-summary.html</span>          <span class="comment"># 30-sec exec read</span>
+    <span class="file new">traction.html</span>                  <span class="comment"># Standalone metrics dashboard</span>
+    <span class="file new">roadmap.html</span>                   <span class="comment"># Visual brand-family timeline</span>
+    <span class="file new">team.html</span>                      <span class="comment"># Aisling + Pursuit credit</span>
+    <span class="file new">press-kit.html</span>                 <span class="comment"># Logos, screenshots, contact</span>
+
+  <span class="dir new">pitches/</span>                          <span class="comment"># Converted MD → HTML artifacts</span>
+    <span class="file new">elevator-60s.html</span>              <span class="comment"># 60s elevator pitch</span>
+    <span class="file new">elevator-30s.html</span>              <span class="comment"># 30s variant</span>
+    <span class="file new">elevator-15s.html</span>              <span class="comment"># 15s variant</span>
+    <span class="file new">elevator-engineers.html</span>        <span class="comment"># Engineer audience variant</span>
+    <span class="file new">elevator-finance.html</span>          <span class="comment"># Finance audience variant</span>
+    <span class="file new">elevator-fellowship.html</span>       <span class="comment"># Pursuit fellowship variant</span>
+    <span class="file new">elevator-laypeople.html</span>        <span class="comment"># Laypeople variant</span>
+    <span class="file new">demo-video-script.html</span>         <span class="comment"># Production script for demo video</span>
+    <span class="file new">pitch-deck-12-slide.html</span>       <span class="comment"># Relocated from docs/v13.2-pitch-deck.html</span>
+
+  <span class="dir new">shared/</span>                           <span class="comment"># Single source of truth</span>
+    <span class="dir new">css/</span>
+      <span class="file new">style.css</span>                   <span class="comment"># All pages reuse — design tokens + components</span>
+    <span class="dir new">js/</span>
+      <span class="file new">state.js</span>                    <span class="comment"># Fetches state.json + populates data-state-key</span>
+    <span class="file new">state.json</span>                    <span class="comment"># Single source for version, stats, URLs, roadmap</span>
+    <span class="dir new">images/</span>                        <span class="comment"># Shared screenshots, logos, brand assets</span>
+    </div>
+
+    <h3>The unifying principle</h3>
+    <p>Every page in the hub follows the same skeleton, reuses the same CSS file, reads from the same <code>state.json</code>. Adding a new page = copy the skeleton, add page-specific content, register in <code>hub/index.html</code>. No build step, no framework lock-in, no per-page CSS drift.</p>
+
+    <!-- ===== 4. DESIGN SYSTEM ===== -->
+    <h2 id="design-system"><span class="num">04</span>Design system</h2>
+
+    <h3>Color tokens (CSS variables)</h3>
+    <pre><code>--gold:        #c9a44a;   /* Primary brand */
+--gold-bright: #ffd86b;   /* Hover states, key highlights */
+--gold-soft:   rgba(201, 164, 74, 0.55);
+--gold-faint:  rgba(201, 164, 74, 0.18);
+
+--bg:          #0f0a07;   /* Page background */
+--bg-dark:     #0a0604;   /* Card / code background */
+--bg-card:     rgba(31, 26, 20, 0.85);
+
+--ink:         #f3ecd8;   /* Body text */
+--ink-soft:    #c8b88e;   /* Secondary text */
+--ink-faint:   #8c7d57;   /* Tertiary / metadata */
+
+--good:        #6fa86b;   /* Positive (+37%, shipped) */
+--bad:         #c25a3c;   /* Negative (errors, warnings) */
+--accent:      #b87a3a;   /* Pull-quote left border */</code></pre>
+
+    <h3>Typography</h3>
+    <table>
+      <tr><th>Role</th><th>Family</th><th>Weights</th></tr>
+      <tr><td>Display (headings)</td><td><code>Fraunces</code></td><td>400 / 600 / 700</td></tr>
+      <tr><td>Body (text, UI)</td><td><code>Inter</code></td><td>400 / 500 / 600</td></tr>
+      <tr><td>Mono (code, metadata)</td><td><code>JetBrains Mono</code></td><td>400 / 500</td></tr>
+    </table>
+    <p>All loaded from Google Fonts via single <code>&lt;link&gt;</code>. No self-hosted fallback — accepted tradeoff for simplicity.</p>
+
+    <h3>Spacing scale</h3>
+    <p>Use <code>4px</code> base unit. Common: <code>6/10/14/22/32/48/64</code>. No arbitrary spacing values.</p>
+
+    <h3>Component library</h3>
+    <ul>
+      <li><code>.badge</code> — pill-shaped status indicator (gold on dark, dark on gold)</li>
+      <li><code>.callout</code> — bordered info block with title, severity variants (default / good / warn)</li>
+      <li><code>.session-card</code> — bordered card for grouped content</li>
+      <li><code>.tree</code> — monospace file-tree visualization</li>
+      <li><code>.btn</code> + <code>.btn-primary</code> / <code>.btn-ghost</code> — call-to-action buttons</li>
+      <li><code>.stat-grid</code> + <code>.stat</code> — large numeric display</li>
+      <li><code>.eyebrow</code> — small caps section labels</li>
+      <li><code>.lineage-table</code>, <code>.precedent-table</code> — formatted data tables</li>
+      <li><code>.faq-item</code>, <code>.feature-card</code>, <code>.roadmap-card</code> — content cards</li>
+    </ul>
+
+    <h3>Accessibility</h3>
+    <ul>
+      <li>WCAG AA contrast minimum: gold #c9a44a on bg #0f0a07 = 8.4:1 ✓</li>
+      <li>Semantic HTML: proper <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code></li>
+      <li>All images have <code>alt</code> text</li>
+      <li>Focus styles visible on tab navigation</li>
+      <li>No motion preference: <code>@media (prefers-reduced-motion: reduce)</code> disables animations</li>
+    </ul>
+
+    <!-- ===== 5. STATE MANAGEMENT ===== -->
+    <h2 id="state"><span class="num">05</span>State management</h2>
+
+    <p>The Hub has <strong>one source of truth</strong> for project state: <code>shared/state.json</code>. Every page reads from it. Update the JSON, all pages reflect.</p>
+
+    <h3>state.json schema (v1.0)</h3>
+    <pre><code>{
+  "$schema_version": "1.0",
+  "version": "12.3.0",
+  "brand": "Nisaba Capital Charting",
+  "product": "Nisaba Terminal",
+  "lastCommit": "31e6aa9",
+  "lastShipDate": "2026-05-12",
+  "buildWindow": {
+    "start": "2026-04-07",
+    "end":   "2026-05-12"
+  },
+  "stats": {
+    "linesOfCode":        25000,
+    "tests":              140,
+    "compilerWarnings":   0,
+    "buildDays":          30,
+    "developers":         1,
+    "roiPercent":         37.06,
+    "portfolioValue":     137055.11,
+    "tradeCount":         35,
+    "providers":          10,
+    "migrations":         46,
+    "openIssues":         13
+  },
+  "urls": {
+    "landing":  "https://nessaisling-lab.github.io/nisaba-site/",
+    "release":  "https://github.com/nessaisling-lab/nisaba-capital-charting/releases/tag/v12.2.0",
+    "repo":     "https://github.com/nessaisling-lab/nisaba-capital-charting",
+    "siteRepo": "https://github.com/nessaisling-lab/nisaba-site",
+    "installer":"https://github.com/nessaisling-lab/nisaba-capital-charting/releases/download/v12.2.0/NisabaCapitalCharting-Setup.exe"
+  },
+  "products": {
+    "shipped": [
+      {"name": "Nisaba Terminal", "role": "Desktop", "version": "12.2.0", "date": "2026-05-12"}
+    ],
+    "planned": [
+      {"name": "Nisaba Scribe", "role": "Mobile",  "target": "v13.x"}
+    ],
+    "future": [
+      {"name": "Nisaba Atlas",   "role": "Web SaaS"},
+      {"name": "Nisaba Codex",   "role": "Public API"},
+      {"name": "Nisaba Almanac", "role": "Research newsletter"}
+    ]
+  },
+  "author": {
+    "name":       "Aisling Leiva",
+    "context":    "Pursuit NYC Fellowship Week 4 Capstone",
+    "year":       2026,
+    "github":     "nessaisling-lab"
+  }
+}</code></pre>
+
+    <h3>The loader pattern</h3>
+    <p>Each page declares dynamic values via <code>data-state-key</code> attributes. A tiny <code>state.js</code> fetches once, populates everywhere.</p>
+
+    <pre><code>&lt;!-- In any hub page --&gt;
+&lt;span data-state-key="version"&gt;loading...&lt;/span&gt;
+&lt;span data-state-key="stats.roiPercent" data-format="percent"&gt;...&lt;/span&gt;
+&lt;a data-state-key="urls.installer" data-attr="href"&gt;Download&lt;/a&gt;</code></pre>
+
+    <pre><code>// shared/js/state.js (~40 lines)
+fetch('/nisaba-site/shared/state.json')
+  .then(r =&gt; r.json())
+  .then(state =&gt; {
+    document.querySelectorAll('[data-state-key]').forEach(el =&gt; {
+      const path = el.dataset.stateKey;
+      const value = path.split('.').reduce((o, k) =&gt; o?.[k], state);
+      const attr = el.dataset.attr;
+      if (attr) el.setAttribute(attr, value);
+      else el.textContent = format(value, el.dataset.format);
+    });
+  });</code></pre>
+
+    <h3>When to update state.json</h3>
+    <table>
+      <tr><th>Event</th><th>Fields updated</th></tr>
+      <tr><td>Version bump</td><td><code>version</code>, <code>lastCommit</code>, <code>lastShipDate</code></td></tr>
+      <tr><td>New stat measured</td><td><code>stats.*</code></td></tr>
+      <tr><td>Product roadmap change</td><td><code>products.shipped</code> / <code>planned</code> / <code>future</code></td></tr>
+      <tr><td>New release</td><td><code>urls.release</code>, <code>urls.installer</code></td></tr>
+      <tr><td>Schema evolution</td><td><code>$schema_version</code> bump, document migration</td></tr>
+    </table>
+
+    <!-- ===== 6. PAGE CONVENTIONS ===== -->
+    <h2 id="conventions"><span class="num">06</span>Page conventions</h2>
+
+    <h3>Required head structure (every page)</h3>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="[Page-specific 1-line description]"&gt;
+  &lt;meta property="og:title"       content="[Page title]"&gt;
+  &lt;meta property="og:description" content="[Description]"&gt;
+  &lt;meta property="og:type"        content="website"&gt;
+  &lt;title&gt;[Page title] — Nisaba Capital Charting&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/nisaba-site/shared/css/style.css"&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"&gt;
+  &lt;script src="/nisaba-site/shared/js/state.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+
+    <h3>Standard header (shared across all pages)</h3>
+    <pre><code>&lt;header class="site-header"&gt;
+  &lt;div class="container header-row"&gt;
+    &lt;a class="brand" href="/nisaba-site/"&gt;
+      &lt;span class="brand-mark"&gt;✦&lt;/span&gt;
+      &lt;span class="brand-name"&gt;Nisaba Capital Charting&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;nav class="site-nav"&gt;
+      &lt;a href="/nisaba-site/hub/"&gt;Hub&lt;/a&gt;
+      &lt;a href="/nisaba-site/status/"&gt;Status&lt;/a&gt;
+      &lt;a href="/nisaba-site/hub/roadmap.html"&gt;Roadmap&lt;/a&gt;
+      &lt;a href="/nisaba-site/hub/press-kit.html"&gt;Press&lt;/a&gt;
+      &lt;a data-state-key="urls.repo" data-attr="href"&gt;GitHub&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre>
+
+    <h3>Mobile breakpoints (consistent)</h3>
+    <ul>
+      <li><strong>≤ 520px</strong> — single column, no sidebars, larger touch targets</li>
+      <li><strong>≤ 880px</strong> — drop multi-column layouts to single, hide nav text (icons only)</li>
+      <li><strong>≥ 881px</strong> — full layout</li>
+    </ul>
+
+    <h3>Print stylesheet</h3>
+    <p>Every page must print cleanly. Use <code>@media print</code> to: white background, black ink, hide nav/footer, remove decorative borders, expand content to full width, hide all data-state-key placeholders that say "loading...".</p>
+
+    <!-- ===== 7. CONTENT RULES ===== -->
+    <h2 id="content-rules"><span class="num">07</span>Content rules</h2>
+
+    <h3>Citation discipline</h3>
+    <ul>
+      <li>Morgan "millionaires don't use astrology" — <strong>always hedge</strong> as "attributed to" (folkloric, first print 1989)</li>
+      <li>Adams retainer — verified, documented in 1926 autobiography</li>
+      <li>Adams 1929 crash prediction — <strong>NEVER cite</strong> (disputed)</li>
+      <li>Gann 1908 founding + 1924 WSJ-praised book — verified, OK to state directly</li>
+      <li>Crawford 1987 crash to the day + #1 Hulbert rankings — verified, OK to state directly</li>
+      <li>Bradley 1948 Stock Market Prediction + Siderograph — verified</li>
+      <li><strong>Joan Quigley / Reagan astrology — NEVER cite</strong> (off-message, off-topic)</li>
+    </ul>
+
+    <h3>Brand voice by audience</h3>
+    <table>
+      <tr><th>Audience</th><th>Tone</th><th>Lead with</th></tr>
+      <tr><td>Cold prospect (landing)</td><td>Hook + measured confidence</td><td>Morgan quote, hedged</td></tr>
+      <tr><td>Investor</td><td>Numbers-forward, measured</td><td>+37.06% ROI, traction</td></tr>
+      <tr><td>Teacher / fellowship</td><td>Reflective, growth-mindset</td><td>What I learned in 30 days</td></tr>
+      <tr><td>Engineer / dev</td><td>Technical depth, no apology</td><td>Rust + Iced + Swiss Eph stack</td></tr>
+      <tr><td>Layperson</td><td>Story-first, lineage hook</td><td>Adams + Morgan narrative</td></tr>
+    </table>
+
+    <h3>Numerical claims</h3>
+    <ul>
+      <li><strong>Every number must be source-verified.</strong> +37.06% comes from frame_0085 of v98 silent recording. 25k LOC is approximate (round to nearest 1k). 140 tests = 132 lib + 8 dashboard.</li>
+      <li>All numbers live in <code>state.json</code>, not hardcoded in pages.</li>
+      <li>Update state.json when reality changes; pages reflect automatically.</li>
+    </ul>
+
+    <h3>Date format</h3>
+    <p>ISO 8601 (<code>YYYY-MM-DD</code>) everywhere. Human-readable variants only in body copy ("May 2026").</p>
+
+    <h3>Brand naming</h3>
+    <table>
+      <tr><th>Surface</th><th>Use</th></tr>
+      <tr><td>Umbrella / company / marketing</td><td>Nisaba Capital Charting</td></tr>
+      <tr><td>Engine / codename / Rust core</td><td>Nisaba Engine</td></tr>
+      <tr><td>Desktop product (Start Menu, taskbar, UI)</td><td>Nisaba Terminal</td></tr>
+      <tr><td>Mobile product (future)</td><td>Nisaba Scribe</td></tr>
+    </table>
+
+    <!-- ===== 8. QUALITY GATES ===== -->
+    <h2 id="quality"><span class="num">08</span>Quality gates</h2>
+
+    <p>Before any page ships, all of these must pass:</p>
+
+    <table>
+      <tr><th>Gate</th><th>Tool</th><th>Threshold</th></tr>
+      <tr><td>Lighthouse Performance</td><td>Chrome DevTools</td><td>&ge; 90</td></tr>
+      <tr><td>Lighthouse Accessibility</td><td>Chrome DevTools</td><td>&ge; 95</td></tr>
+      <tr><td>Lighthouse SEO</td><td>Chrome DevTools</td><td>&ge; 90</td></tr>
+      <tr><td>HTML validity</td><td>validator.w3.org</td><td>Zero errors</td></tr>
+      <tr><td>Color contrast</td><td>WebAIM contrast checker</td><td>WCAG AA min (4.5:1 text)</td></tr>
+      <tr><td>Mobile responsive</td><td>Browser DevTools</td><td>Verified at 360 / 768 / 1024 / 1440 px</td></tr>
+      <tr><td>Print render</td><td>Browser print preview</td><td>Clean black-on-white, no nav clutter</td></tr>
+      <tr><td>Total page weight</td><td>Network tab</td><td>&lt; 200 KB excluding images</td></tr>
+      <tr><td>Time to interactive</td><td>Lighthouse</td><td>&lt; 1.5 s on 4G</td></tr>
+    </table>
+
+    <div class="callout warn">
+      <p class="callout-title">Non-negotiable</p>
+      <p>If any page fails Accessibility &lt; 95, it doesn't ship. We're building for investors + teachers + reviewers. Screen-reader-broken pages hurt everyone.</p>
+    </div>
+
+    <!-- ===== 9. PAGE MANIFEST ===== -->
+    <h2 id="manifest"><span class="num">09</span>Page manifest</h2>
+
+    <p>The complete list of pages, ordered by build priority. Each row defines: purpose, audience, content sources, key data bindings.</p>
+
+    <h3>Tier 1 — Foundation (Session 1)</h3>
+    <table>
+      <tr><th>Page</th><th>Purpose</th><th>Primary audience</th><th>Content sources</th></tr>
+      <tr><td><code>status/index.html</code></td><td>Project status dashboard. Aisling opens every session. Shows version, commits, stats, roadmap, next actions.</td><td>Aisling + collaborators + Claude</td><td><code>state.json</code> + recent commit log</td></tr>
+      <tr><td><code>hub/index.html</code></td><td>Audience router. "Who are you?" → routes to investor / team / press / dev pages.</td><td>All visitors</td><td>Audience matrix</td></tr>
+      <tr><td><code>hub/investor-summary.html</code></td><td>30-second exec read. Vision + traction + ask.</td><td>Investors + Pursuit reviewers</td><td>elevator-pitch.md (60s) + traction numbers + roadmap one-liner</td></tr>
+      <tr><td><code>hub/roadmap.html</code></td><td>Visual brand-family timeline. Shipped / planned / future cards.</td><td>Investors + teachers + curious</td><td>state.json products + CHANGELOG history</td></tr>
+    </table>
+
+    <h3>Tier 2 — Audience coverage (Session 2)</h3>
+    <table>
+      <tr><th>Page</th><th>Purpose</th><th>Primary audience</th><th>Content sources</th></tr>
+      <tr><td><code>hub/traction.html</code></td><td>Standalone metrics dashboard. Shareable URL for "look at the numbers."</td><td>Investors + recruiters</td><td>state.json stats</td></tr>
+      <tr><td><code>hub/team.html</code></td><td>Aisling bio, Pursuit credit, advisors slot, contact.</td><td>Investors + teachers + recruiters</td><td>Bio (new content) + Pursuit Fellowship credit</td></tr>
+      <tr><td><code>hub/press-kit.html</code></td><td>Logos, screenshots, founder photo, brand colors, contact, downloadable assets.</td><td>Press + media + bloggers</td><td>docs/screenshots/ + brand tokens</td></tr>
+      <tr><td><code>pitches/elevator-60s.html</code></td><td>Polished 60s pitch as standalone URL. Send to anyone asking.</td><td>All</td><td>elevator-pitch.md 60s section</td></tr>
+    </table>
+
+    <h3>Tier 3 — Content migration (Session 3)</h3>
+    <table>
+      <tr><th>Page</th><th>Purpose</th><th>Source</th></tr>
+      <tr><td><code>pitches/elevator-30s.html</code></td><td>30s variant (chance encounters)</td><td>elevator-pitch.md 30s section</td></tr>
+      <tr><td><code>pitches/elevator-15s.html</code></td><td>15s variant (tweet / business card)</td><td>elevator-pitch.md 15s section</td></tr>
+      <tr><td><code>pitches/elevator-engineers.html</code></td><td>Engineer audience variant</td><td>elevator-pitch.md "For engineers"</td></tr>
+      <tr><td><code>pitches/elevator-finance.html</code></td><td>Finance audience variant</td><td>elevator-pitch.md "For finance"</td></tr>
+      <tr><td><code>pitches/elevator-fellowship.html</code></td><td>Pursuit judges variant</td><td>elevator-pitch.md "For fellowship judges"</td></tr>
+      <tr><td><code>pitches/elevator-laypeople.html</code></td><td>Laypeople variant</td><td>elevator-pitch.md "For laypeople"</td></tr>
+      <tr><td><code>pitches/demo-video-script.html</code></td><td>Demo production script (for recording reference)</td><td>demo-video-script.md</td></tr>
+      <tr><td><code>pitches/pitch-deck-12-slide.html</code></td><td>Relocated 12-slide HTML deck</td><td>docs/v13.2-pitch-deck.html</td></tr>
+    </table>
+
+    <!-- ===== 10. SESSIONS ===== -->
+    <h2 id="sessions"><span class="num">10</span>Session execution plan</h2>
+
+    <div class="session-card">
+      <p class="session-meta"><span class="duration">SESSION 1 · ~3 hr</span> · Foundation + agency test</p>
+      <h3>Foundation + Status + Investor + Roadmap</h3>
+      <p><strong>Deliverables</strong>:</p>
+      <ol>
+        <li>Create <code>shared/css/style.css</code> by extracting/refactoring from <code>index.html</code> + <code>ROADMAP.html</code>. Modular components with CSS variables.</li>
+        <li>Create <code>shared/state.json</code> with current snapshot (today's version + stats).</li>
+        <li>Create <code>shared/js/state.js</code> — minimal loader (~40 lines).</li>
+        <li>Build <code>status/index.html</code> — Project Status dashboard. Tests the agency hook directly.</li>
+        <li>Build <code>hub/index.html</code> — audience router.</li>
+        <li>Build <code>hub/investor-summary.html</code> — 30s exec read.</li>
+        <li>Build <code>hub/roadmap.html</code> — visual brand-family timeline.</li>
+        <li>Refactor existing <code>index.html</code> to use <code>shared/css/style.css</code> (no visual change, just architectural).</li>
+        <li>Commit + push to <code>nisaba-site</code>. GitHub Pages auto-deploys.</li>
+      </ol>
+      <p><strong>Acceptance criteria</strong>: All 4 new pages render cleanly. Status dashboard correctly populates from state.json. No regression on landing page. All Lighthouse scores &ge; 90.</p>
+    </div>
+
+    <div class="session-card">
+      <p class="session-meta"><span class="duration">SESSION 2 · ~2 hr</span> · Audience coverage</p>
+      <h3>Traction + Team + Press Kit + 60s elevator pilot</h3>
+      <p><strong>Deliverables</strong>:</p>
+      <ol>
+        <li>Build <code>hub/traction.html</code> — full metrics dashboard.</li>
+        <li>Build <code>hub/team.html</code> — bio + Pursuit credit + contact.</li>
+        <li>Build <code>hub/press-kit.html</code> — assets + downloadable logos + brand colors + screenshots.</li>
+        <li>Build <code>pitches/elevator-60s.html</code> — pilot of the elevator conversion. Validates the format works for pitch content before doing all variants.</li>
+        <li>Update <code>hub/index.html</code> nav to include new pages.</li>
+        <li>Add Open Graph image (1200×630 social card) — referenced from all hub pages.</li>
+        <li>Commit + push.</li>
+      </ol>
+      <p><strong>Acceptance criteria</strong>: Press kit has downloadable logo + screenshots. Traction dashboard data-state-key bindings work. 60s elevator reads better than the source MD (smoke test the thesis).</p>
+    </div>
+
+    <div class="session-card">
+      <p class="session-meta"><span class="duration">SESSION 3 · ~2 hr</span> · Content migration + cleanup</p>
+      <h3>Remaining pitches + retire redundant MD</h3>
+      <p><strong>Deliverables</strong>:</p>
+      <ol>
+        <li>Build 6 remaining elevator variants (15s, 30s, engineers, finance, fellowship, laypeople).</li>
+        <li>Build <code>pitches/demo-video-script.html</code>.</li>
+        <li>Relocate <code>docs/v13.2-pitch-deck.html</code> → <code>nisaba-site/pitches/pitch-deck-12-slide.html</code>.</li>
+        <li>Move <code>nisaba-marketing-copy-bank.html</code> from Documents into <code>nisaba-site/pitches/marketing-copy-bank.html</code> for shared access.</li>
+        <li>Audit existing MD: archive <code>docs/v13.2-elevator-pitch.md</code> + <code>docs/v13.2-demo-video-script.md</code> to <code>deprecated_docs/</code>. Add a note pointing to the new HTML.</li>
+        <li>Update README to link to landing page + hub index as the audience-facing surface.</li>
+        <li>Update CHANGELOG entry for the migration milestone.</li>
+        <li>Commit + push.</li>
+      </ol>
+      <p><strong>Acceptance criteria</strong>: All 15 hub pages live + linked. Single source of truth verified (state.json change propagates everywhere). Zero broken links.</p>
+    </div>
+
+    <!-- ===== 11. MAINTENANCE ===== -->
+    <h2 id="maintenance"><span class="num">11</span>Maintenance model</h2>
+
+    <h3>Standard workflows</h3>
+    <table>
+      <tr><th>Action</th><th>Where</th></tr>
+      <tr><td>Bump version after a Cargo release</td><td>Edit <code>shared/state.json</code>: <code>version</code>, <code>lastCommit</code>, <code>lastShipDate</code></td></tr>
+      <tr><td>Add new product to roadmap</td><td><code>shared/state.json</code>: <code>products.planned</code> or <code>products.future</code></td></tr>
+      <tr><td>Update a stat (e.g. new ROI%)</td><td><code>shared/state.json</code>: <code>stats.*</code></td></tr>
+      <tr><td>Add new hub page</td><td>Copy nearest sibling, replace content, add to <code>hub/index.html</code> router</td></tr>
+      <tr><td>Refactor shared CSS</td><td>Edit <code>shared/css/style.css</code>, smoke-test 3-4 random pages</td></tr>
+      <tr><td>Retire a page</td><td>Add 301-style redirect via <code>&lt;meta http-equiv="refresh"&gt;</code>, remove from nav</td></tr>
+      <tr><td>Bump <code>state.json</code> schema</td><td>Increment <code>$schema_version</code>, update <code>state.js</code> migration, document in ROADMAP.html</td></tr>
+    </table>
+
+    <h3>Anti-patterns to avoid</h3>
+    <ul>
+      <li>❌ Hardcoding stats / dates / URLs in page HTML (always use <code>data-state-key</code>)</li>
+      <li>❌ Inline CSS in individual pages (extend <code>shared/css/style.css</code> instead)</li>
+      <li>❌ Per-page JS (one shared <code>state.js</code>, no per-page scripts)</li>
+      <li>❌ Importing frameworks (no React, Vue, Astro, jQuery — vanilla everything)</li>
+      <li>❌ External CDNs beyond Google Fonts (no CDN-served libs)</li>
+      <li>❌ Adding a build step (HTML files must work directly when opened in a browser)</li>
+    </ul>
+
+    <!-- ===== 12. MIGRATION ===== -->
+    <h2 id="migration"><span class="num">12</span>MD migration plan</h2>
+
+    <h3>What moves to HTML</h3>
+    <table>
+      <tr><th>Source (MD)</th><th>Target (HTML)</th><th>Disposition of source</th></tr>
+      <tr><td><code>docs/v13.2-elevator-pitch.md</code></td><td><code>pitches/elevator-*.html</code> (7 variants)</td><td>Move to <code>deprecated_docs/</code> + add pointer note</td></tr>
+      <tr><td><code>docs/v13.2-demo-video-script.md</code></td><td><code>pitches/demo-video-script.html</code></td><td>Same</td></tr>
+      <tr><td><code>docs/v13.2-pitch-deck.html</code></td><td><code>pitches/pitch-deck-12-slide.html</code></td><td>Move (already HTML, just relocate)</td></tr>
+      <tr><td><code>nisaba-marketing-copy-bank.html</code> (in Documents)</td><td><code>pitches/marketing-copy-bank.html</code></td><td>Move into the repo</td></tr>
+    </table>
+
+    <h3>What stays MD (the floor)</h3>
+    <ul>
+      <li><code>README.md</code> — GitHub repo front door, MD-native rendering</li>
+      <li><code>CHANGELOG.md</code> — git-diff history</li>
+      <li><code>DESIGN.md</code> — technical reference</li>
+      <li><code>installer/Output/release-notes-v*.md</code> — GitHub Releases native</li>
+      <li><code>CLAUDE.md</code> (project + global) — AI context</li>
+      <li>Memory files at <code>~/.claude/projects/.../memory/*.md</code> — AI ↔ AI</li>
+    </ul>
+
+    <!-- ===== 13. FUTURE ===== -->
+    <h2 id="future"><span class="num">13</span>Future expansions (not committing)</h2>
+
+    <ul>
+      <li><strong>Custom domain</strong> — <code>nisaba.charting</code> or similar, when worth the $20/yr</li>
+      <li><strong>Real analytics</strong> — Plausible or umami for visitor counts without surveillance</li>
+      <li><strong>Open Graph image generator</strong> — per-page social cards from state.json + template</li>
+      <li><strong>RSS feed</strong> — <code>shared/feed.xml</code> announcing new releases / hub pages</li>
+      <li><strong>SSG migration</strong> — Astro or 11ty if the hub grows beyond 30 pages and copy-paste maintenance gets painful</li>
+      <li><strong>i18n</strong> — only if there's specific demand</li>
+      <li><strong>Dark/light mode toggle</strong> — dark is the brand, unless someone with strong accessibility need surfaces</li>
+      <li><strong>Comments / community</strong> — link to GitHub Discussions rather than embedding</li>
+    </ul>
+
+    <hr>
+
+    <h2>Ready to execute</h2>
+    <p>This document is the standard. Sessions 1-3 ship against it. Future changes update this doc <em>first</em>, then propagate to the implementation. If a contributor proposes a deviation, they amend this doc with rationale before merging code.</p>
+    <p>End of roadmap. Next move: <strong>Session 1 — Foundation + Status + Hub Index + Investor Summary + Roadmap visualization.</strong></p>
+
+  </main>
+</div>
+</body>
+</html>

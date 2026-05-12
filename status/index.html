@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Live project status dashboard for Nisaba Capital Charting. Version, commits, metrics, roadmap, next actions.">
+<meta property="og:title" content="Nisaba Status — Project Dashboard">
+<meta property="og:description" content="Live status, recent commits, traction, roadmap, next actions.">
+<meta property="og:type" content="website">
+<title>Status · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+</head>
+<body class="status-page">
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name" data-state-key="brand">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../hub/">Hub</a>
+      <a href="./" aria-current="page">Status</a>
+      <a href="../hub/roadmap.html">Roadmap</a>
+      <a href="../hub/investor-summary.html">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge good">Live · auto-updated</span>
+    <h1>Project Status</h1>
+    <p class="doc-subtitle">Current state of Nisaba Capital Charting. Single source of truth for version, traction, commits, and next moves.</p>
+    <p class="doc-meta">Last update: <span data-state-key="lastShipDate" data-format="date"></span> · Commit <span data-state-key="lastCommit" data-format="commit"></span> · Version <span data-state-key="version"></span></p>
+  </header>
+
+  <!-- KEY METRICS -->
+  <section class="status-section">
+    <h2>At a glance</h2>
+    <p class="section-lede">Everything you'd need to answer "where is Nisaba right now?" in 10 seconds.</p>
+
+    <div class="status-grid">
+      <div class="status-card">
+        <div class="status-label">Version</div>
+        <div class="status-value">v<span data-state-key="version"></span></div>
+        <div class="status-detail">Cargo · semver</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Paper-trade ROI</div>
+        <div class="status-value good">+<span data-state-key="stats.roiPercent" data-format="percent"></span></div>
+        <div class="status-detail">$100K → $<span data-state-key="stats.portfolioValue" data-format="number"></span></div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Lines of Rust</div>
+        <div class="status-value"><span data-state-key="stats.linesOfCode" data-format="number"></span></div>
+        <div class="status-detail">across 36 files</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Tests passing</div>
+        <div class="status-value"><span data-state-key="stats.tests"></span></div>
+        <div class="status-detail"><span data-state-key="stats.compilerWarnings"></span> compiler warnings</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Build window</div>
+        <div class="status-value"><span data-state-key="stats.buildDays"></span></div>
+        <div class="status-detail">days · solo build</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Native data providers</div>
+        <div class="status-value"><span data-state-key="stats.providers"></span></div>
+        <div class="status-detail">Alpha Vantage · Finnhub · FRED · ECB · IMF · OFR · CFTC · EDGAR · Treasury Direct · World Bank</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">DB migrations</div>
+        <div class="status-value"><span data-state-key="stats.migrations"></span></div>
+        <div class="status-detail">SQLx compile-time verified</div>
+      </div>
+      <div class="status-card">
+        <div class="status-label">Open issues</div>
+        <div class="status-value small"><span data-state-key="stats.openIssues"></span></div>
+        <div class="status-detail"><a data-state-key="urls.issues" data-attr="href" href="#">GitHub Issues →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLIC SURFACES -->
+  <section class="status-section">
+    <h2>Public surfaces</h2>
+    <p class="section-lede">Every URL anyone needs to find, download, or audit the project.</p>
+
+    <div class="url-panel">
+      <div class="url-row">
+        <span class="url-row-label">Landing page</span>
+        <a data-state-key="urls.landing" data-attr="href" href="#"><span data-state-key="urls.landing"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Hub (audience router)</span>
+        <a data-state-key="urls.hub" data-attr="href" href="#"><span data-state-key="urls.hub"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Installer download</span>
+        <a data-state-key="urls.installer" data-attr="href" href="#"><span data-state-key="urls.installer"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Latest release</span>
+        <a data-state-key="urls.release" data-attr="href" href="#"><span data-state-key="urls.release"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Code repo</span>
+        <a data-state-key="urls.repo" data-attr="href" href="#"><span data-state-key="urls.repo"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Site repo</span>
+        <a data-state-key="urls.siteRepo" data-attr="href" href="#"><span data-state-key="urls.siteRepo"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENT COMMITS -->
+  <section class="status-section">
+    <h2>Recent commits</h2>
+    <p class="section-lede">Last 7 commits on <code>master</code>. Each one is on GitHub if you click through.</p>
+
+    <ul class="commit-timeline" data-state-list="recentCommits" data-state-template='<li class="commit-row"><span class="commit-hash">{{hash}}</span><span class="commit-date">{{date}}</span><span class="commit-subject">{{subject}}</span></li>'></ul>
+  </section>
+
+  <!-- BRAND FAMILY -->
+  <section class="status-section">
+    <h2>Brand family</h2>
+    <p class="section-lede">Where each product in the Nisaba line stands right now.</p>
+
+    <div class="roadmap-timeline" data-state-list="products.shipped" data-state-template='<div class="roadmap-row shipped"><div><div class="roadmap-status-pill">Shipped</div><div class="roadmap-meta">{{date}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}} · v{{version}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+    <div class="roadmap-timeline" data-state-list="products.planned" data-state-template='<div class="roadmap-row planned"><div><div class="roadmap-status-pill">Planned</div><div class="roadmap-meta">{{target}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+    <div class="roadmap-timeline" data-state-list="products.future" data-state-template='<div class="roadmap-row future"><div><div class="roadmap-status-pill">Future</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+  </section>
+
+  <!-- NEXT ACTIONS -->
+  <section class="status-section">
+    <h2>Next actions</h2>
+    <p class="section-lede">What's queued, ordered by priority. Each links to its GitHub issue.</p>
+
+    <div class="action-list" data-state-list="nextActions" data-state-template='<div class="action-row priority-{{priority}}"><span class="action-priority {{priority}}">{{priority}}</span><span class="action-title">{{title}}</span><span class="action-issue">#{{issue}}</span></div>'></div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline">Status dashboard · single source of truth</p>
+    </div>
+    <div class="footer-meta">
+      <p>Updated when <code>shared/state.json</code> is updated. No build step.</p>
+      <p><a href="../">← Back to landing</a> · <a href="../hub/">Hub</a> · <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

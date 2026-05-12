@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting brand-family roadmap. Terminal shipped, Scribe planned, Atlas + Codex + Almanac future.">
+<meta property="og:title" content="Nisaba Roadmap — Brand Family Timeline">
+<meta property="og:description" content="What's shipped, what's planned, what's next. The Nisaba product family.">
+<meta property="og:type" content="website">
+<title>Roadmap · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./">Hub</a>
+      <a href="../status/">Status</a>
+      <a href="./roadmap.html" aria-current="page">Roadmap</a>
+      <a href="./investor-summary.html">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Brand family · v<span data-state-key="version"></span></span>
+    <h1>Nisaba is bigger than one app.</h1>
+    <p class="doc-subtitle">Five products under one umbrella, all sharing the same Rust core (Nisaba Engine). Each takes its name from a different facet of the Sumerian goddess of writing and record-keeping.</p>
+    <p class="doc-meta">Updated <span data-state-key="lastShipDate" data-format="date"></span></p>
+  </header>
+
+  <!-- WHY NISABA -->
+  <section class="status-section">
+    <h2>Why the name</h2>
+    <p style="max-width: 800px; line-height: 1.8; font-size: 16px;">
+      <strong>Nisaba</strong> was the Sumerian goddess of writing, accounts, grain stores, and patron of scribes. Worshipped from the 3rd millennium BCE onward, she was the literal record-keeper of the ancient world — credited with inventing both writing and accounting as a single integrated practice. The Old Babylonian Edubba'a scribal academies invoked her at the start of every lesson.
+    </p>
+    <p style="max-width: 800px; line-height: 1.8; font-size: 16px; margin-top: 14px;">
+      A financial-astrology terminal is a record-keeper for the heavens applied to the markets. The mythology fits.
+    </p>
+    <p style="max-width: 800px; line-height: 1.8; font-size: 16px; margin-top: 14px;">
+      Every product in the line takes its name from Nisaba's domain — <em>Terminal</em> (the seat of judgment), <em>Scribe</em> (the field reporter), <em>Atlas</em> (the map of the heavens), <em>Codex</em> (the format records took), <em>Almanac</em> (the calendar of forecasts). Self-consistent naming with years of runway for new products.
+    </p>
+  </section>
+
+  <!-- SHIPPED -->
+  <section class="status-section">
+    <h2>Shipped</h2>
+    <p class="section-lede">Live, downloadable, in active use.</p>
+    <div class="roadmap-timeline" data-state-list="products.shipped" data-state-template='<div class="roadmap-row shipped"><div><div class="roadmap-status-pill">Shipped · v{{version}}</div><div class="roadmap-meta">{{date}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+  </section>
+
+  <!-- PLANNED -->
+  <section class="status-section">
+    <h2>Planned</h2>
+    <p class="section-lede">Scoped, architected, on the build queue.</p>
+    <div class="roadmap-timeline" data-state-list="products.planned" data-state-template='<div class="roadmap-row planned"><div><div class="roadmap-status-pill">Planned</div><div class="roadmap-meta">{{target}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+  </section>
+
+  <!-- FUTURE -->
+  <section class="status-section">
+    <h2>Future</h2>
+    <p class="section-lede">Named, reasoned about, not yet committed. Filed under the brand family so the trajectory is legible.</p>
+    <div class="roadmap-timeline" data-state-list="products.future" data-state-template='<div class="roadmap-row future"><div><div class="roadmap-status-pill">Future</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+  </section>
+
+  <!-- SHARED CORE -->
+  <section class="status-section">
+    <h2>The shared core</h2>
+    <p class="section-lede">Every product on this roadmap shares one engine. Build the engine once, ship many surfaces.</p>
+    <div class="audience-card" style="cursor: default; max-width: 720px;">
+      <span class="audience-icon">⚙</span>
+      <h3>Nisaba Engine</h3>
+      <p>Pure Rust 2021 library crate. Astrology + indicators + models + stats + config. Compiled into the desktop binary, callable from the REST sidecar, will compile to mobile (via FFI) for Nisaba Scribe. Zero compiler warnings, <span data-state-key="stats.tests"></span> tests passing.</p>
+    </div>
+  </section>
+
+  <!-- HOW TO HELP -->
+  <section class="status-section">
+    <h2>How the roadmap moves</h2>
+    <p class="section-lede">Three things speed each product to "Shipped" status.</p>
+    <ul style="max-width: 800px; line-height: 1.8; font-size: 15px;">
+      <li><strong>Seed capital</strong> — extends the desktop product into a 3-tier SaaS + funds Scribe mobile</li>
+      <li><strong>Engineering partnership</strong> — mobile (React Native or Flutter) for Scribe, web (Astro/Next) for Atlas</li>
+      <li><strong>Customer / pilot</strong> — trading desk or newsletter that wants the institutional astrology plumbing first</li>
+    </ul>
+    <p style="margin-top: 20px;"><a href="./investor-summary.html" class="btn btn-primary" style="display: inline-flex; padding: 12px 24px;">Read the investor summary →</a></p>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline" data-state-key="tagline"></p>
+    </div>
+    <div class="footer-meta">
+      <p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span></p>
+      <p><a href="./">← Hub</a> · <a href="../status/">Status</a> · <a href="./investor-summary.html">Investor summary</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

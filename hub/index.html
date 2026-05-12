@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting hub — audience-routed entry points. Investor summary, traction, roadmap, team, press kit, developer setup.">
+<meta property="og:title" content="Nisaba Hub — Audience Router">
+<meta property="og:description" content="Find your way in. Investors, teachers, press, developers — start where you should.">
+<meta property="og:type" content="website">
+<title>Hub · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./" aria-current="page">Hub</a>
+      <a href="../status/">Status</a>
+      <a href="./roadmap.html">Roadmap</a>
+      <a href="./investor-summary.html">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Audience router</span>
+    <h1>Find your way in.</h1>
+    <p class="doc-subtitle">Nisaba Capital Charting is a financial-astrology desktop terminal with a 100-year documented lineage and a +<span data-state-key="stats.roiPercent" data-format="percent"></span> live paper-trading track record. What you should read depends on who you are.</p>
+    <p class="doc-meta">Built by <span data-state-key="author.name">Aisling Leiva</span> · <span data-state-key="author.context"></span></p>
+  </header>
+
+  <!-- AUDIENCE ROUTER -->
+  <section class="status-section">
+    <h2>Pick your starting point</h2>
+    <p class="section-lede">Every card opens a dedicated page tuned for that audience. No need to skim the wrong one.</p>
+
+    <div class="audience-grid">
+      <a class="audience-card" href="./investor-summary.html">
+        <span class="audience-icon">⚖</span>
+        <h3>Investor</h3>
+        <p>30-second exec read. Vision, traction, the ask. Link to deck + financials slot.</p>
+        <span class="audience-cta">Open summary →</span>
+      </a>
+
+      <a class="audience-card" href="./roadmap.html">
+        <span class="audience-icon">✦</span>
+        <h3>Pursuit / Teacher</h3>
+        <p>Capstone context, brand family roadmap, what was learned in the 30-day build window.</p>
+        <span class="audience-cta">See roadmap →</span>
+      </a>
+
+      <a class="audience-card" href="./traction.html">
+        <span class="audience-icon">⊹</span>
+        <h3>Recruiter</h3>
+        <p>Numbers-forward. <span data-state-key="stats.linesOfCode" data-format="number"></span> LOC, <span data-state-key="stats.tests"></span> tests, +<span data-state-key="stats.roiPercent" data-format="percent"></span> sim ROI, <span data-state-key="stats.buildDays"></span> days solo.</p>
+        <span class="audience-cta">View traction →</span>
+      </a>
+
+      <a class="audience-card" href="./press-kit.html">
+        <span class="audience-icon">◈</span>
+        <h3>Press / Media</h3>
+        <p>Logos, screenshots, founder photo, brand colors, contact, downloadable assets.</p>
+        <span class="audience-cta">Open press kit →</span>
+      </a>
+
+      <a class="audience-card" data-state-key="urls.repo" data-attr="href" href="#">
+        <span class="audience-icon">⟨/⟩</span>
+        <h3>Developer</h3>
+        <p>Rust + Iced + Swiss Eph + Postgres + axum. Source code on GitHub. README has setup walkthrough.</p>
+        <span class="audience-cta">Open GitHub →</span>
+      </a>
+
+      <a class="audience-card" href="../">
+        <span class="audience-icon">↺</span>
+        <h3>Just curious</h3>
+        <p>Back to the landing page — hero, lineage, screenshots, download button.</p>
+        <span class="audience-cta">Back to landing →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- AT-A-GLANCE STATS -->
+  <section class="status-section">
+    <h2>Why this project, in five numbers</h2>
+    <p class="section-lede">If the cards above didn't sell you, these might.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-num good">+<span data-state-key="stats.roiPercent" data-format="percent"></span></div>
+        <div class="metric-label">Live paper-trading ROI</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.linesOfCode" data-format="number"></span></div>
+        <div class="metric-label">Lines of Rust</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.tests"></span></div>
+        <div class="metric-label">Tests passing</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.buildDays"></span></div>
+        <div class="metric-label">Days · solo build</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEPER -->
+  <section class="status-section">
+    <h2>Deeper surfaces</h2>
+    <p class="section-lede">For when you've already picked an audience and want to dive in.</p>
+
+    <div class="url-panel">
+      <div class="url-row">
+        <span class="url-row-label">Live status dashboard</span>
+        <a href="../status/">/status/</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Pitch deck (12 slides, 5 min)</span>
+        <a href="../pitches/pitch-deck-12-slide.html">/pitches/pitch-deck-12-slide.html</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">60-second elevator pitch</span>
+        <a href="../pitches/elevator-60s.html">/pitches/elevator-60s.html</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Download Nisaba Terminal (Windows)</span>
+        <a data-state-key="urls.installer" data-attr="href" href="#">v<span data-state-key="version"></span> installer</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline" data-state-key="tagline"></p>
+    </div>
+    <div class="footer-meta">
+      <p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span> · <span data-state-key="author.year"></span></p>
+      <p><a data-state-key="urls.repo" data-attr="href" href="#">Code on GitHub</a> · <a href="../ROADMAP.html">Hub architecture roadmap</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

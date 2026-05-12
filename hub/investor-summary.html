@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — investor summary. Financial-astrology terminal with documented 100-year lineage and +37% live paper-trading ROI.">
+<meta property="og:title" content="Nisaba — Investor Summary">
+<meta property="og:description" content="30-second exec read: vision, traction, lineage, brand family, the ask.">
+<meta property="og:type" content="website">
+<title>Investor Summary · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./">Hub</a>
+      <a href="../status/">Status</a>
+      <a href="./roadmap.html">Roadmap</a>
+      <a href="./investor-summary.html" aria-current="page">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Investor Summary · 30-sec read</span>
+    <h1>Financial astrology<br><span style="font-style: italic; color: var(--ink); font-weight: 400;">measured, not believed.</span></h1>
+    <p class="doc-subtitle">A native Rust desktop terminal that brings 100 years of documented financial-astrology technique into a modern, GPU-accelerated, NASA-precision engine. v<span data-state-key="version"></span> shipped <span data-state-key="lastShipDate" data-format="date"></span>.</p>
+    <p class="doc-meta">Built by <span data-state-key="author.name"></span> · <span data-state-key="author.context"></span></p>
+  </header>
+
+  <!-- THE ASK -->
+  <section class="status-section">
+    <h2>The ask</h2>
+    <p style="font-size: 17px; line-height: 1.7; max-width: 800px;">
+      Nisaba Capital Charting is currently a <strong>capstone-grade public beta</strong> with a real installer, real users, and a real ROI track record. What's needed next is one of three paths — pick the one that matches your interest:
+    </p>
+
+    <div class="audience-grid">
+      <div class="audience-card" style="cursor: default;">
+        <span class="audience-icon">$</span>
+        <h3>Seed capital</h3>
+        <p>$50K–$200K to extend the desktop product into a 3-tier SaaS (Free / Pro / Master) + ship the mobile companion (Nisaba Scribe).</p>
+      </div>
+      <div class="audience-card" style="cursor: default;">
+        <span class="audience-icon">⚒</span>
+        <h3>Engineering partnership</h3>
+        <p>Co-founder or contract Rust engineering, mobile (React Native), or design. Equity or paid, candid about my time constraints.</p>
+      </div>
+      <div class="audience-card" style="cursor: default;">
+        <span class="audience-icon">★</span>
+        <h3>Customer / pilot</h3>
+        <p>A trading desk, newsletter publisher, or research firm that wants institutional astrology data plumbing. Pilot first, expand if it earns trust.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACTION -->
+  <section class="status-section">
+    <h2>Traction</h2>
+    <p class="section-lede">Five numbers that summarize what was built and what it does. All sourced from <code>state.json</code> — single source of truth.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-num good">+<span data-state-key="stats.roiPercent" data-format="percent"></span></div>
+        <div class="metric-label">Live paper ROI</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">$<span data-state-key="stats.portfolioValue" data-format="number"></span></div>
+        <div class="metric-label">Portfolio value (from $100K)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.tradeCount"></span></div>
+        <div class="metric-label">Trades executed</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.providers"></span></div>
+        <div class="metric-label">Native data providers</div>
+      </div>
+    </div>
+
+    <p style="margin-top: 24px; max-width: 800px; line-height: 1.7;">
+      The ROI figure is from a <strong>live forward-tested paper-trading simulator</strong> — not a cherry-picked backtest. The Lagrange composite strategy combines astrology with five other factors (financials, macro, sentiment, short interest, concordance). Disable the astrology layer in settings and the same simulator re-runs without astrology — direct comparison ships with the product.
+    </p>
+  </section>
+
+  <!-- LINEAGE -->
+  <section class="status-section">
+    <h2>The lineage</h2>
+    <p class="section-lede">Five figures with verified financial-astrology track records. Every claim sourced. We cite or we omit.</p>
+
+    <table class="lineage-table" data-state-list="lineage" data-state-template='<tr><td class="who">{{who}}</td><td class="year">{{year}}</td><td class="what">{{verified}}</td></tr>'></table>
+
+    <p class="footnote">Explicitly excluded: a disputed Adams 1929 prediction (sources conflict), Joan Quigley (off-topic for finance), and any unsourced anecdote.</p>
+  </section>
+
+  <!-- WHAT'S BUILT -->
+  <section class="status-section">
+    <h2>What's built</h2>
+    <p class="section-lede">The current product: <strong data-state-key="product"></strong> v<span data-state-key="version"></span>. Native Rust desktop with a full Hellenistic astrology engine.</p>
+
+    <ul style="max-width: 800px; line-height: 1.8; font-size: 15px;">
+      <li><strong>Universe Explorer</strong> — 2,112 tickers scored across six factors (Lagrange composite)</li>
+      <li><strong>Astrology engine</strong> — five time-lord systems, Swiss Ephemeris precision, 3D natal wheel</li>
+      <li><strong>Paper-trading simulator</strong> — full P&amp;L tracking with the +<span data-state-key="stats.roiPercent" data-format="percent"></span> ROI cited above</li>
+      <li><strong>Backtest engine</strong> — strategy comparison with/without the astrology factor</li>
+      <li><strong>Fundamentals</strong> — DCF + Black-Scholes Greeks + 4-analyst Council verdicts</li>
+      <li><strong>Sidecar REST API</strong> — axum-based for headless integration</li>
+      <li><strong>Win11 installer</strong> — per-machine Inno Setup .exe, AUMID-bound toast notifications</li>
+    </ul>
+  </section>
+
+  <!-- BRAND FAMILY -->
+  <section class="status-section">
+    <h2>The brand family</h2>
+    <p class="section-lede">Nisaba is bigger than one app. The product line takes its naming from the Sumerian goddess of writing, accounts, and scribes — patron of record-keepers.</p>
+
+    <div class="roadmap-timeline" data-state-list="products.shipped" data-state-template='<div class="roadmap-row shipped"><div><div class="roadmap-status-pill">Shipped</div><div class="roadmap-meta">{{date}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+    <div class="roadmap-timeline" data-state-list="products.planned" data-state-template='<div class="roadmap-row planned"><div><div class="roadmap-status-pill">Planned · {{target}}</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+    <div class="roadmap-timeline" data-state-list="products.future" data-state-template='<div class="roadmap-row future"><div><div class="roadmap-status-pill">Future</div></div><div><div class="roadmap-name">{{name}}</div><div class="roadmap-role">{{role}}</div></div><div class="roadmap-desc">{{description}}</div></div>'></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="status-section">
+    <h2>Contact</h2>
+    <p class="section-lede">Want to talk? Use whichever channel fits.</p>
+
+    <div class="url-panel">
+      <div class="url-row">
+        <span class="url-row-label">GitHub (code + issues + discussion)</span>
+        <a data-state-key="urls.repo" data-attr="href" href="#"><span data-state-key="urls.repo"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">LinkedIn</span>
+        <a href="https://linkedin.com/in/aislingld" target="_blank" rel="noopener">linkedin.com/in/aislingld</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Try the product (Windows)</span>
+        <a data-state-key="urls.installer" data-attr="href" href="#">Download v<span data-state-key="version"></span> installer</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Pursuit Fellowship</span>
+        <a href="https://www.pursuit.org/" target="_blank" rel="noopener">pursuit.org</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline">Not financial advice. Past performance — paper or otherwise — does not guarantee future results.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span></p>
+      <p><a href="./">← Back to hub</a> · <a href="../status/">Status</a> · <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

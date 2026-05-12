@@ -1,0 +1,88 @@
+{
+  "$schema_version": "1.0",
+  "version": "12.3.0",
+  "brand": "Nisaba Capital Charting",
+  "product": "Nisaba Terminal",
+  "tagline": "Financial astrology terminal · Native Rust desktop",
+  "lastCommit": "31e6aa9",
+  "lastShipDate": "2026-05-12",
+  "buildWindow": {
+    "start": "2026-04-07",
+    "end": "2026-05-12"
+  },
+  "stats": {
+    "linesOfCode": 25000,
+    "tests": 140,
+    "compilerWarnings": 0,
+    "buildDays": 30,
+    "developers": 1,
+    "roiPercent": 37.06,
+    "portfolioValue": 137055.11,
+    "tradeCount": 35,
+    "providers": 10,
+    "migrations": 46,
+    "openIssues": 13,
+    "totalCommits": 8
+  },
+  "urls": {
+    "landing": "https://nessaisling-lab.github.io/nisaba-site/",
+    "hub": "https://nessaisling-lab.github.io/nisaba-site/hub/",
+    "status": "https://nessaisling-lab.github.io/nisaba-site/status/",
+    "release": "https://github.com/nessaisling-lab/nisaba-capital-charting/releases/tag/v12.2.0",
+    "repo": "https://github.com/nessaisling-lab/nisaba-capital-charting",
+    "siteRepo": "https://github.com/nessaisling-lab/nisaba-site",
+    "issues": "https://github.com/nessaisling-lab/nisaba-capital-charting/issues",
+    "installer": "https://github.com/nessaisling-lab/nisaba-capital-charting/releases/download/v12.2.0/NisabaCapitalCharting-Setup.exe"
+  },
+  "products": {
+    "shipped": [
+      {"name": "Nisaba Terminal", "role": "Desktop", "version": "12.2.0", "date": "2026-05-12", "description": "Native Rust desktop financial-astrology terminal with Hellenistic time-lord engine."}
+    ],
+    "planned": [
+      {"name": "Nisaba Scribe", "role": "Mobile", "target": "v13.x", "description": "Mobile companion. Quick-read watchlist, daily astro alerts, push notifications. Connects to the existing axum sidecar REST API."}
+    ],
+    "future": [
+      {"name": "Nisaba Atlas", "role": "Web SaaS", "description": "Hosted web demo for non-Rust users. Read-only views served via the axum sidecar."},
+      {"name": "Nisaba Codex", "role": "Public API", "description": "REST + WebSocket developer access. Pull astrology scores, Lagrange composites, and backtest results into any client."},
+      {"name": "Nisaba Almanac", "role": "Research", "description": "Curated weekly research newsletter. Eclipse calendars, time-lord transitions, sector rotation forecasts, paper-trading audits."}
+    ]
+  },
+  "lineage": [
+    {"who": "J.P. Morgan",      "year": "1899-1913",   "verified": "Kept Evangeline Adams on retainer for investment advice. Documented in Adams' 1926 autobiography The Bowl of Heaven."},
+    {"who": "W.D. Gann",        "year": "1908-1955",   "verified": "Founded W.D. Gann & Company 1908. Truth of the Stock Tape (1924) praised by The Wall Street Journal for planetary-cycle technique."},
+    {"who": "Louise McWhirter", "year": "1937",        "verified": "Theory of Stock Market Forecasting — Wall Street trading desks still reference her North Node cycle method. Still in print."},
+    {"who": "Donald Bradley",   "year": "1948",        "verified": "Stock Market Prediction. Bradley Siderograph still tracked by active practitioners."},
+    {"who": "Arch Crawford",    "year": "1977-present","verified": "Predicted the 1987 crash to the day. Ranked #1 market timer in 2008 and 2009 by Hulbert Financial Digest. Newsletter Crawford Perspectives active since 1977."}
+  ],
+  "recentCommits": [
+    {"hash": "31e6aa9", "date": "2026-05-12", "subject": "chore(infra): expand .gitignore + sync Cargo.lock to v12.3.0"},
+    {"hash": "03e330f", "date": "2026-05-12", "subject": "feat(v12.3): per-user .env config loader"},
+    {"hash": "cf2eb87", "date": "2026-05-12", "subject": "docs(v12.2.1): bring README + CHANGELOG up to current ship state"},
+    {"hash": "3cc05cf", "date": "2026-05-11", "subject": "chore(v12.2.A): rebrand stragglers — window title + Inno Setup {commonpf}"},
+    {"hash": "f73e11a", "date": "2026-05-11", "subject": "chore(v12.2): rebrand → Nisaba Capital Charting + brand-family architecture"},
+    {"hash": "3a22328", "date": "2026-05-11", "subject": "docs(v13.2.G): PowerPoint export"},
+    {"hash": "a2ee81e", "date": "2026-05-11", "subject": "fix(v12.1): The Toast Triage — process AUMID + SHChangeNotify + direct WinRT"}
+  ],
+  "nextActions": [
+    {"title": "Record demo video walkthrough", "issue": 1, "priority": "high"},
+    {"title": "v12.4 — First-run setup wizard", "issue": 9, "priority": "high"},
+    {"title": "v12.5 — Code-sign installer", "issue": 10, "priority": "medium"},
+    {"title": "Custom app icon", "issue": 2, "priority": "low"},
+    {"title": "Font-scale-aware gutter", "issue": 11, "priority": "low"}
+  ],
+  "author": {
+    "name": "Aisling Leiva",
+    "context": "Pursuit NYC Fellowship Week 4 Capstone",
+    "year": 2026,
+    "github": "nessaisling-lab"
+  },
+  "stack": [
+    "Rust 2021",
+    "Iced 0.14 (wgpu GPU)",
+    "Swiss Ephemeris (NASA JPL DE)",
+    "SQLx + PostgreSQL",
+    "axum REST sidecar",
+    "Custom WGSL shaders",
+    "windows-rs (Win32 + WinRT)"
+  ]
+}
