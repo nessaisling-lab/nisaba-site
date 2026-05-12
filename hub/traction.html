@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — traction dashboard. Live ROI, lines of code, tests, ship dates, public-surface metrics.">
+<meta property="og:title" content="Nisaba — Traction Dashboard">
+<meta property="og:description" content="Standalone metrics view. +37% live paper ROI, 25k LOC, 140 tests, 30 days solo.">
+<meta property="og:type" content="website">
+<title>Traction · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./">Hub</a>
+      <a href="../status/">Status</a>
+      <a href="./roadmap.html">Roadmap</a>
+      <a href="./investor-summary.html">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Traction · numbers-forward</span>
+    <h1>Five numbers that matter.</h1>
+    <p class="doc-subtitle">Every figure on this page is source-verified and live-bound to <code>state.json</code>. No cherry-picking. No "we'll have those numbers later." If it's here, it was shipped.</p>
+    <p class="doc-meta">As of <span data-state-key="lastShipDate" data-format="date"></span> · v<span data-state-key="version"></span></p>
+  </header>
+
+  <!-- THE KILL SHOT -->
+  <section class="status-section">
+    <h2>The kill shot</h2>
+    <p class="section-lede">Live paper-trading ROI with the astrology layer enabled.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-num good">+<span data-state-key="stats.roiPercent" data-format="percent"></span></div>
+        <div class="metric-label">Paper-trading ROI</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">$<span data-state-key="stats.portfolioValue" data-format="number"></span></div>
+        <div class="metric-label">From $100,000 starting capital</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.tradeCount"></span></div>
+        <div class="metric-label">Trades · auto-managed</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">6</div>
+        <div class="metric-label">Lagrange factors · astrology is one</div>
+      </div>
+    </div>
+
+    <p style="max-width: 800px; line-height: 1.7; margin-top: 24px;">
+      Not a backtest. <strong>Live forward-tested</strong> over the v12.2 build window. The Lagrange composite strategy combines astrology, financials, macro alignment, sentiment, short interest, and concordance into one 0-100 signal per ticker. Auto-opens at score &gt; 65, exits at score &lt; 35 or 15% trailing stop. Benchmarks against SPY. Disable the astrology layer in settings and the same simulator re-runs without it — direct comparison ships with the product.
+    </p>
+  </section>
+
+  <!-- ENGINEERING TRACTION -->
+  <section class="status-section">
+    <h2>Engineering surface</h2>
+    <p class="section-lede">What "30 days, solo, native Rust" actually produced.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.linesOfCode" data-format="number"></span></div>
+        <div class="metric-label">Lines of Rust</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.tests"></span></div>
+        <div class="metric-label">Tests passing</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num good"><span data-state-key="stats.compilerWarnings"></span></div>
+        <div class="metric-label">Compiler warnings</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.providers"></span></div>
+        <div class="metric-label">Native data providers</div>
+      </div>
+    </div>
+
+    <p style="max-width: 800px; line-height: 1.7; margin-top: 24px;">
+      The data layer alone replaces OpenBB's Python stack with native Rust scrapers: Alpha Vantage, Tiingo, Finnhub, FRED, SEC EDGAR, ECB, IMF, OFR, CFTC COT, EIA, Treasury Direct, World Bank, Wikipedia, CoinGecko. <span data-state-key="stats.migrations"></span> SQLx-compiled migrations. axum REST sidecar with 11 endpoints. GPU-accelerated 3D natal wheel via custom WGSL shaders. <strong>Zero compiler warnings</strong> at <span data-state-key="stats.linesOfCode" data-format="number"></span> lines — a guarantee no Python wrapper can make.
+    </p>
+  </section>
+
+  <!-- BUILD VELOCITY -->
+  <section class="status-section">
+    <h2>Build velocity</h2>
+    <p class="section-lede">Single developer, single repo, fixed time-box.</p>
+
+    <div class="metric-row">
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.buildDays"></span></div>
+        <div class="metric-label">Days · build window</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.developers"></span></div>
+        <div class="metric-label">Developer · solo</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">~833</div>
+        <div class="metric-label">LOC / day (sustained)</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num"><span data-state-key="stats.totalCommits"></span>+</div>
+        <div class="metric-label">Commits to master</div>
+      </div>
+    </div>
+
+    <p style="max-width: 800px; line-height: 1.7; margin-top: 24px;">
+      Build window: <span data-state-key="buildWindow.start"></span> → <span data-state-key="buildWindow.end"></span>. Pursuit NYC Fellowship Week 4 capstone. Constraint forced clarity — every decision had to compound.
+    </p>
+  </section>
+
+  <!-- WHAT SHIPPED -->
+  <section class="status-section">
+    <h2>What's actually downloadable</h2>
+    <p class="section-lede">Not a slide deck. Not a demo video. A real installer at a real URL.</p>
+
+    <div class="audience-card" style="cursor: default; max-width: 720px; margin: 24px 0;">
+      <span class="audience-icon">⬇</span>
+      <h3>NisabaCapitalCharting-Setup.exe</h3>
+      <p>v<span data-state-key="version"></span> · 18 MB Inno Setup installer · Windows 10/11 · per-machine install at <code>C:\Program Files\Nisaba Capital Charting\Nisaba Terminal\</code> · creates AUMID-bound Start Menu shortcut · uninstalls cleanly via Settings → Apps.</p>
+      <a class="btn btn-primary" data-state-key="urls.installer" data-attr="href" href="#" style="display: inline-flex; padding: 12px 24px; margin-top: 12px;">
+        Download v<span data-state-key="version"></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PUBLIC SURFACES -->
+  <section class="status-section">
+    <h2>Public surfaces</h2>
+    <p class="section-lede">Audit at will.</p>
+    <div class="url-panel">
+      <div class="url-row">
+        <span class="url-row-label">Latest release</span>
+        <a data-state-key="urls.release" data-attr="href" href="#"><span data-state-key="urls.release"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Code repository</span>
+        <a data-state-key="urls.repo" data-attr="href" href="#"><span data-state-key="urls.repo"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Live status dashboard</span>
+        <a href="../status/">/status/</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Issues + roadmap</span>
+        <a data-state-key="urls.issues" data-attr="href" href="#"><span data-state-key="stats.openIssues"></span> open issues</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline">Not financial advice. Paper-trading ROI does not represent real-money returns.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span></p>
+      <p><a href="./">← Hub</a> · <a href="./investor-summary.html">Investor summary</a> · <a href="../status/">Status</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting press kit — brand, screenshots, fact sheet, downloadable assets for media coverage.">
+<meta property="og:title" content="Press Kit · Nisaba Capital Charting">
+<meta property="og:description" content="Logos, screenshots, founder photo, brand colors, fact sheet.">
+<meta property="og:type" content="website">
+<title>Press Kit · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+<style>
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .swatch {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-faint);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .swatch-color {
+    height: 90px;
+    width: 100%;
+  }
+  .swatch-info {
+    padding: 12px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .swatch-info .name { color: var(--ink); display: block; margin-bottom: 4px; font-weight: 600; }
+  .swatch-info .hex { color: var(--ink-soft); }
+
+  .screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 24px;
+  }
+  .screenshot-tile {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-soft);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .screenshot-tile img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .screenshot-tile .caption {
+    padding: 12px 16px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .fact-list {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 10px 24px;
+    margin: 16px 0;
+    max-width: 800px;
+    font-size: 15px;
+  }
+  .fact-list dt {
+    color: var(--gold-bright);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding-top: 2px;
+  }
+  .fact-list dd { color: var(--ink); line-height: 1.6; }
+  @media (max-width: 880px) {
+    .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+    .screenshot-grid { grid-template-columns: 1fr; }
+    .fact-list { grid-template-columns: 1fr; gap: 4px 0; }
+    .fact-list dd { margin-bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="../">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+    </a>
+    <nav class="site-nav">
+      <a href="./">Hub</a>
+      <a href="../status/">Status</a>
+      <a href="./roadmap.html">Roadmap</a>
+      <a href="./investor-summary.html">Investors</a>
+      <a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Press kit · download assets</span>
+    <h1>Press Kit</h1>
+    <p class="doc-subtitle">Everything you need to write about Nisaba Capital Charting. Brand, screenshots, fact sheet, contact. Right-click → save any asset.</p>
+    <p class="doc-meta">Updated <span data-state-key="lastShipDate" data-format="date"></span> · v<span data-state-key="version"></span></p>
+  </header>
+
+  <!-- ONE-LINER + ELEVATOR -->
+  <section class="status-section">
+    <h2>The one-liner</h2>
+    <p style="font-size: 22px; line-height: 1.5; max-width: 800px; color: var(--ink); font-family: var(--font-display); font-style: italic;">
+      Nisaba Capital Charting is a native Rust desktop terminal that combines a Bloomberg-tier financial dashboard with a production-grade Hellenistic astrology engine. Built solo in 30 days, currently up <strong>+<span data-state-key="stats.roiPercent" data-format="percent"></span></strong> in live paper-trading. Capstone for the Pursuit NYC Fellowship.
+    </p>
+  </section>
+
+  <!-- FACT SHEET -->
+  <section class="status-section">
+    <h2>Fact sheet</h2>
+    <p class="section-lede">Source-verified. Cite directly.</p>
+
+    <dl class="fact-list">
+      <dt>Product</dt><dd>Nisaba Terminal · desktop financial-astrology terminal</dd>
+      <dt>Company / brand</dt><dd>Nisaba Capital Charting</dd>
+      <dt>Founder</dt><dd>Aisling Leiva · Pursuit NYC Fellowship Week 4</dd>
+      <dt>Stack</dt><dd>Rust 2021 · Iced 0.14 (wgpu GPU) · Swiss Ephemeris · SQLx · PostgreSQL · axum · windows-rs</dd>
+      <dt>Build window</dt><dd><span data-state-key="buildWindow.start"></span> → <span data-state-key="buildWindow.end"></span> (<span data-state-key="stats.buildDays"></span> days · solo)</dd>
+      <dt>Lines of code</dt><dd><span data-state-key="stats.linesOfCode" data-format="number"></span> Rust</dd>
+      <dt>Tests</dt><dd><span data-state-key="stats.tests"></span> unit + integration · 0 compiler warnings</dd>
+      <dt>Native data providers</dt><dd><span data-state-key="stats.providers"></span> (Alpha Vantage, Tiingo, Finnhub, FRED, SEC EDGAR, ECB, IMF, OFR, CFTC COT, EIA, Treasury Direct, World Bank, Wikipedia, CoinGecko)</dd>
+      <dt>Live paper-trading ROI</dt><dd>+<span data-state-key="stats.roiPercent" data-format="percent"></span> · $100K → $<span data-state-key="stats.portfolioValue" data-format="number"></span> · <span data-state-key="stats.tradeCount"></span> trades</dd>
+      <dt>Latest release</dt><dd>v<span data-state-key="version"></span> · <span data-state-key="lastShipDate" data-format="date"></span> · Windows 10/11 installer (18 MB)</dd>
+      <dt>License (code)</dt><dd>TBD — see GitHub repo for current state</dd>
+      <dt>Source code</dt><dd><a data-state-key="urls.repo" data-attr="href" href="#">github.com/nessaisling-lab/nisaba-capital-charting</a> (public)</dd>
+    </dl>
+  </section>
+
+  <!-- BRAND -->
+  <section class="status-section">
+    <h2>Brand</h2>
+    <p class="section-lede">The Nisaba name + visual identity.</p>
+
+    <h3 style="margin-top: 22px;">Wordmark</h3>
+    <div class="audience-card" style="cursor: default; max-width: 720px; padding: 40px; text-align: center;">
+      <div style="font-family: 'Fraunces', serif; font-size: 48px; color: var(--gold); font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px;">
+        <span style="color: var(--gold-bright); margin-right: 12px;">✦</span>Nisaba Capital Charting
+      </div>
+      <p style="color: var(--ink-soft); font-size: 13px;">Display: Fraunces 700 · Mark: ✦ (U+2726 BLACK FOUR POINTED STAR)</p>
+    </div>
+
+    <h3 style="margin-top: 32px;">Brand colors</h3>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background: #c9a44a;"></div><div class="swatch-info"><span class="name">Gold</span><span class="hex">#c9a44a</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #ffd86b;"></div><div class="swatch-info"><span class="name">Gold bright</span><span class="hex">#ffd86b</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #0f0a07; border: 1px solid var(--gold-faint);"></div><div class="swatch-info"><span class="name">BG</span><span class="hex">#0f0a07</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #f3ecd8;"></div><div class="swatch-info"><span class="name">Ink</span><span class="hex">#f3ecd8</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #6fa86b;"></div><div class="swatch-info"><span class="name">Good</span><span class="hex">#6fa86b</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #c25a3c;"></div><div class="swatch-info"><span class="name">Bad</span><span class="hex">#c25a3c</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #b87a3a;"></div><div class="swatch-info"><span class="name">Accent</span><span class="hex">#b87a3a</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background: #c8b88e;"></div><div class="swatch-info"><span class="name">Ink soft</span><span class="hex">#c8b88e</span></div></div>
+    </div>
+
+    <h3 style="margin-top: 32px;">Typography</h3>
+    <ul style="max-width: 800px; line-height: 1.8; font-size: 15px;">
+      <li><strong>Fraunces</strong> — display / headings · 400 / 600 / 700 · Google Fonts</li>
+      <li><strong>Inter</strong> — body / UI · 400 / 500 / 600 · Google Fonts</li>
+      <li><strong>JetBrains Mono</strong> — code / metadata · 400 / 500 · Google Fonts</li>
+    </ul>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="status-section">
+    <h2>Screenshots</h2>
+    <p class="section-lede">Right-click any image → "Save image as" for press use. Captions identify each shot.</p>
+
+    <div class="screenshot-grid">
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/hero-astrology.png" alt="Nisaba Terminal Astrology tab — AAPL natal wheel with planetary symbols and aspect lines">
+        <p class="caption">Astrology tab — AAPL natal wheel with planet glyphs, aspect lines, and Year of Venus profection badge</p>
+      </div>
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/overview-lagrange.jpg" alt="Overview tab showing six Lagrange gauges">
+        <p class="caption">Overview tab — six Lagrange composite factors per ticker (financial, macro, sentiment, short interest, astrology, concordance)</p>
+      </div>
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/universe-explorer.jpg" alt="Universe Explorer with sector heatmap and ticker list">
+        <p class="caption">Universe Explorer — 2,112 tickers scored across six factors with sortable columns and sector heatmap</p>
+      </div>
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/astrology-aspect-hover.jpg" alt="Hover tooltip showing aspect details on natal wheel">
+        <p class="caption">Astrology tab — hover tooltip explaining Mars × Venus Quincunx applying aspect</p>
+      </div>
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/notifications.png" alt="Pill notification system and Windows toast">
+        <p class="caption">Notification system — universal pill UI + native Windows toast (OS-level via AUMID path)</p>
+      </div>
+      <div class="screenshot-tile">
+        <img src="../shared/images/screenshots/paper-trail-37pct.jpg" alt="Paper Trail tab showing +37.06% ROI portfolio">
+        <p class="caption">Paper-trading simulator — +<span data-state-key="stats.roiPercent" data-format="percent"></span> live ROI · $<span data-state-key="stats.portfolioValue" data-format="number"></span> portfolio · <span data-state-key="stats.tradeCount"></span> trades</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="status-section">
+    <h2>Contact</h2>
+    <p class="section-lede">For interviews, exclusives, or coverage questions.</p>
+
+    <div class="url-panel">
+      <div class="url-row">
+        <span class="url-row-label">LinkedIn (preferred)</span>
+        <a href="https://linkedin.com/in/aislingld" target="_blank" rel="noopener">linkedin.com/in/aislingld</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">GitHub (technical questions)</span>
+        <a data-state-key="urls.repo" data-attr="href" href="#"><span data-state-key="urls.repo"></span></a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Issues + roadmap</span>
+        <a data-state-key="urls.issues" data-attr="href" href="#">github.com/.../issues</a>
+      </div>
+      <div class="url-row">
+        <span class="url-row-label">Try the product</span>
+        <a data-state-key="urls.installer" data-attr="href" href="#">Download v<span data-state-key="version"></span> (Windows)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITATION DISCIPLINE -->
+  <section class="status-section">
+    <h2>Citation discipline (for journalists)</h2>
+    <p class="section-lede">If you cover this story, here's the line on the lineage claims.</p>
+
+    <ul style="max-width: 800px; line-height: 1.8; font-size: 15px;">
+      <li><strong>Use:</strong> "attributed to J.P. Morgan" for the "millionaires/billionaires" quote (folkloric, first print 1989)</li>
+      <li><strong>Verified:</strong> Morgan kept Evangeline Adams on retainer — documented in Adams' 1926 autobiography <em>The Bowl of Heaven</em></li>
+      <li><strong>Verified:</strong> W.D. Gann founded W.D. Gann &amp; Company 1908; <em>Truth of the Stock Tape</em> (1924) praised by <em>The Wall Street Journal</em></li>
+      <li><strong>Verified:</strong> Arch Crawford predicted the 1987 crash to the day; #1 Hulbert market timer in 2008 + 2009</li>
+      <li><strong>Verified:</strong> Bradley Siderograph (1948) still tracked by active practitioners</li>
+      <li><strong>Do NOT cite:</strong> the disputed Adams 1929 crash prediction — sources conflict</li>
+      <li><strong>Do NOT cite:</strong> Joan Quigley / Reagan astrology — off-topic for finance, off-message for the project</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Nisaba Capital Charting</span>
+      <p class="footer-tagline">Press inquiries welcome.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span></p>
+      <p><a href="./">← Hub</a> · <a href="./investor-summary.html">Investor summary</a> · <a href="./team.html">Team</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
