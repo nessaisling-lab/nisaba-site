@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — pitch for Pursuit Fellowship judges. Scope, rigor, what was learned.">
+<meta property="og:title" content="Fellowship Pitch · Nisaba Capital Charting">
+<title>Fellowship Pitch · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+<style>
+  .pitch-card { background: var(--bg-card); border: 1px solid var(--gold-soft); border-radius: 12px; padding: 48px 56px; max-width: 880px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+  .pitch-card .pitch-body { font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .pitch-card .pitch-body p { margin-bottom: 16px; max-width: 100%; }
+  .pitch-card strong { color: var(--gold-bright); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container header-row"><a class="brand" href="../"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span></a><nav class="site-nav"><a href="../hub/">Hub</a><a href="../status/">Status</a><a href="../hub/roadmap.html">Roadmap</a><a href="../hub/investor-summary.html">Investors</a><a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></nav></div></header>
+
+<div class="container" style="padding-top: 56px; padding-bottom: 80px;">
+  <header class="doc-header" style="text-align: center; border-bottom: none;">
+    <span class="doc-badge">For Pursuit Fellowship · lead with scope</span>
+    <h1 style="text-align: center;">The fellowship pitch.</h1>
+    <p class="doc-subtitle" style="margin: 0 auto;">For graders, instructors, and cohort reviewers who need to evaluate the capstone as a fellowship deliverable.</p>
+  </header>
+
+  <article class="pitch-card">
+    <div class="pitch-body">
+      <p><strong>Nisaba Capital Charting</strong> is my Pursuit NYC Fellowship Week 4 capstone.</p>
+      <p><strong>30 days</strong>, solo, <strong>~<span data-state-key="stats.linesOfCode" data-format="number"></span> lines of Rust</strong>, two binaries plus a sidecar, <strong><span data-state-key="stats.providers"></span> native data providers</strong>, a Hellenistic astrology engine, custom GPU shaders, real-time 3D rendering, unit-tested across <strong><span data-state-key="stats.tests"></span> test cases</strong>, <strong><span data-state-key="stats.compilerWarnings"></span> compiler warnings</strong>.</p>
+      <p>The thesis is that financial astrology — practiced for a century by figures from J.P. Morgan to Joan Quigley — deserves the same engineering rigor as the rest of the financial-data stack. Nisaba is the first open-source implementation that delivers it.</p>
+      <p>What I learned in this build window matters as much as what I built:</p>
+      <ul style="line-height: 1.8; margin: 12px 0 16px 24px;">
+        <li><strong>Constraint forces clarity.</strong> 30 days meant zero shiny-object chasing — every decision had to compound.</li>
+        <li><strong>Heterodox theses get faster engineering</strong> when you commit to them without apology. I stopped explaining and started shipping.</li>
+        <li><strong>Real-world packaging is its own discipline.</strong> The Windows installer alone took as long as a feature — SmartScreen, AUMID, per-machine vs per-user — every step a lesson nobody teaches in tutorials.</li>
+        <li><strong>Brand decisions are technical decisions.</strong> The rebrand to "Nisaba Capital Charting" with a brand-family architecture was as deliberate as choosing Rust over Python.</li>
+      </ul>
+      <p>The live paper-trading simulator is currently up <strong>+<span data-state-key="stats.roiPercent" data-format="percent"></span></strong> with the astrology layer enabled. Not a backtest. Live forward-tested over the build window. Disable the astrology in settings and the same simulator reruns without it — falsifiable, reproducible, comparable.</p>
+      <p>Endless gratitude to the cohort and instructors who held the standard.</p>
+    </div>
+  </article>
+
+  <div style="max-width: 880px; margin: 32px auto 0; display: flex; gap: 14px; flex-wrap: wrap;">
+    <a class="btn btn-primary" data-state-key="urls.installer" data-attr="href" href="#" style="padding: 14px 26px;">Try the product</a>
+    <a class="btn btn-ghost" data-state-key="urls.repo" data-attr="href" href="#" style="padding: 14px 26px;">Read the source</a>
+    <a class="btn btn-ghost" href="../status/" style="padding: 14px 26px;">Live status dashboard</a>
+  </div>
+</div>
+
+<footer class="site-footer"><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span><p class="footer-tagline" data-state-key="tagline"></p></div><div class="footer-meta"><p>Built by <strong data-state-key="author.name"></strong> · <span data-state-key="author.context"></span></p><p><a href="../hub/">← Hub</a></p></div></div></footer>
+</body>
+</html>

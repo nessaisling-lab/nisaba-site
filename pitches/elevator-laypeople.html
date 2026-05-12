@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — pitch for general audiences. Lead with the story, not the stack.">
+<meta property="og:title" content="Story Pitch · Nisaba Capital Charting">
+<title>Story Pitch · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+<style>
+  .pitch-card { background: var(--bg-card); border: 1px solid var(--gold-soft); border-radius: 12px; padding: 48px 56px; max-width: 820px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+  .pitch-card .pitch-body { font-family: var(--font-display); font-size: 19px; line-height: 1.65; color: var(--ink); }
+  .pitch-card .pitch-body p { margin-bottom: 18px; max-width: 100%; }
+  .pitch-card strong { color: var(--gold-bright); font-weight: 600; }
+  .pitch-card em { color: var(--gold); font-style: italic; }
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container header-row"><a class="brand" href="../"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span></a><nav class="site-nav"><a href="../hub/">Hub</a><a href="../status/">Status</a><a href="../hub/roadmap.html">Roadmap</a><a href="../hub/investor-summary.html">Investors</a><a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></nav></div></header>
+
+<div class="container" style="padding-top: 56px; padding-bottom: 80px;">
+  <header class="doc-header" style="text-align: center; border-bottom: none;">
+    <span class="doc-badge">For laypeople · lead with the story</span>
+    <h1 style="text-align: center;">The story pitch.</h1>
+    <p class="doc-subtitle" style="margin: 0 auto;">When the audience doesn't know what Rust or Bloomberg is — but they know what astrology is.</p>
+  </header>
+
+  <article class="pitch-card">
+    <div class="pitch-body">
+      <p>In 1899, an astrologer named <strong>Evangeline Adams</strong> told a New York hotel owner she saw catastrophe in his stars. The next day his hotel burned down.</p>
+      <p>Her most loyal client became <strong>J.P. Morgan</strong>, who consulted her before every major investment. He once told reporters: <em>"Millionaires don't use astrology. The billionaires do."</em></p>
+      <p>I built a Bloomberg-style desktop terminal that takes that idea seriously. It has the usual stuff — stock prices, technical charts, news sentiment, fundamentals. But it also has a real astrology engine, computing planetary positions to NASA precision, with a 3D animated chart for every public company.</p>
+      <p>Built it <strong>solo in a month</strong>. The point isn't to <em>believe</em> in astrology. It's to <em>test</em> whether the same techniques used by Wall Street's first generation of professional traders still produce signal today.</p>
+      <p>The live paper-trading simulator is currently up <strong>+<span data-state-key="stats.roiPercent" data-format="percent"></span></strong> with the astrology layer turned on.</p>
+      <p>It's free to try. Windows only for now. Source code is on the internet. Make up your own mind.</p>
+    </div>
+  </article>
+
+  <div style="max-width: 820px; margin: 32px auto 0; display: flex; gap: 14px; flex-wrap: wrap;">
+    <a class="btn btn-primary" data-state-key="urls.installer" data-attr="href" href="#" style="padding: 14px 26px;">Download it</a>
+    <a class="btn btn-ghost" href="../hub/roadmap.html" style="padding: 14px 26px;">See the brand family</a>
+    <a class="btn btn-ghost" href="./" style="padding: 14px 26px;">Other pitch variants</a>
+  </div>
+</div>
+
+<footer class="site-footer"><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span><p class="footer-tagline" data-state-key="tagline"></p></div><div class="footer-meta"><p>Built by <strong data-state-key="author.name"></strong></p><p><a href="../hub/">← Hub</a></p></div></div></footer>
+</body>
+</html>

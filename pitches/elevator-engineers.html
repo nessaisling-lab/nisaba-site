@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — pitch for engineers. Lead with technical depth.">
+<meta property="og:title" content="Engineer Pitch · Nisaba Capital Charting">
+<title>Engineer Pitch · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+<style>
+  .pitch-card { background: var(--bg-card); border: 1px solid var(--gold-soft); border-radius: 12px; padding: 48px 56px; max-width: 880px; margin: 0 auto; box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5); }
+  .pitch-card .pitch-body { font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .pitch-card .pitch-body p { margin-bottom: 16px; max-width: 100%; }
+  .pitch-card strong { color: var(--gold-bright); font-weight: 600; }
+  .pitch-card code { background: var(--bg-dark); border: 1px solid var(--gold-faint); padding: 1px 6px; border-radius: 3px; font-size: 14px; color: var(--gold-bright); }
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container header-row"><a class="brand" href="../"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span></a><nav class="site-nav"><a href="../hub/">Hub</a><a href="../status/">Status</a><a href="../hub/roadmap.html">Roadmap</a><a href="../hub/investor-summary.html">Investors</a><a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></nav></div></header>
+
+<div class="container" style="padding-top: 56px; padding-bottom: 80px;">
+  <header class="doc-header" style="text-align: center; border-bottom: none;">
+    <span class="doc-badge">For engineers · lead with technical depth</span>
+    <h1 style="text-align: center;">The engineer pitch.</h1>
+    <p class="doc-subtitle" style="margin: 0 auto;">When the audience cares about the stack more than the story.</p>
+  </header>
+
+  <article class="pitch-card">
+    <div class="pitch-body">
+      <p><strong>30-day solo build.</strong> Rust 2021 + Iced 0.14 GPU desktop framework + SQLx compile-time SQL + Swiss Ephemeris (NASA-grade JPL ephemeris, sub-arcsecond planetary positions) + axum REST sidecar. Custom WGSL shaders for the 3D natal wheel.</p>
+      <p><strong><span data-state-key="stats.linesOfCode" data-format="number"></span> LOC</strong>. <strong><span data-state-key="stats.tests"></span> tests</strong> (132 lib + 8 backtest). <strong><span data-state-key="stats.compilerWarnings"></span> compiler warnings</strong> — a guarantee Python can't make.</p>
+      <p>The astrology layer implements 5 Hellenistic time-lord systems with full unit-test validation against AAPL's IPO chart. Aspect strength model: multiplicative scoring with orb tightness × applying/separating × body weight × dignity × mutual reception. Aspect pattern detection (Grand Trine, T-Square, Yod, Mystic Rectangle, Stellium) via graph-theoretic analysis.</p>
+      <p>Data layer: <strong><span data-state-key="stats.providers"></span> native data providers</strong> replacing OpenBB's Python stack — Alpha Vantage, Tiingo, Finnhub, FRED, SEC EDGAR, ECB, IMF, OFR, CFTC COT, EIA, Treasury Direct, World Bank, Wikipedia, CoinGecko. axum sidecar exposes the engine via REST for headless integration.</p>
+      <p>Windows installer is per-machine Inno Setup. AUMID-bound Start Menu shortcut. WinRT toast notification pipeline via direct <code>ToastNotificationManager::CreateToastNotifierWithId</code> (bypasses the brittle notify-rust path on Win11 24H2).</p>
+    </div>
+  </article>
+
+  <div style="max-width: 880px; margin: 32px auto 0; display: flex; gap: 14px; flex-wrap: wrap;">
+    <a class="btn btn-primary" data-state-key="urls.repo" data-attr="href" href="#" style="padding: 14px 26px;">Read the source</a>
+    <a class="btn btn-ghost" data-state-key="urls.installer" data-attr="href" href="#" style="padding: 14px 26px;">Download installer</a>
+    <a class="btn btn-ghost" href="./" style="padding: 14px 26px;">Other variants</a>
+  </div>
+</div>
+
+<footer class="site-footer"><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span><p class="footer-tagline" data-state-key="tagline"></p></div><div class="footer-meta"><p>Built by <strong data-state-key="author.name"></strong></p><p><a href="../hub/">← Hub</a></p></div></div></footer>
+</body>
+</html>

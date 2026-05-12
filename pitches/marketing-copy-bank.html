@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nisaba Capital Charting — Marketing Copy Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:        #c9a44a;
+    --gold-bright: #ffd86b;
+    --gold-soft:   rgba(201, 164, 74, 0.55);
+    --gold-faint:  rgba(201, 164, 74, 0.18);
+    --bg:          #0f0a07;
+    --bg-dark:     #0a0604;
+    --bg-card:     rgba(31, 26, 20, 0.85);
+    --ink:         #f3ecd8;
+    --ink-soft:    #c8b88e;
+    --ink-faint:   #8c7d57;
+    --good:        #6fa86b;
+    --accent:      #b87a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 56px 32px; }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 42px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.1;
+  }
+  .subtitle {
+    color: var(--ink-soft);
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .meta {
+    color: var(--ink-faint);
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .intro {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-faint);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 48px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .intro strong { color: var(--ink); }
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 30px;
+    color: var(--gold);
+    margin-top: 48px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .option-meta {
+    color: var(--gold-bright);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .audience-line {
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .post-body {
+    background: var(--bg-dark);
+    border: 1px solid var(--gold-soft);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre-wrap;
+    font-family: 'Inter', sans-serif;
+  }
+  .post-body strong { color: var(--gold-bright); font-weight: 600; }
+  .tags {
+    color: var(--ink-soft);
+    font-size: 14px;
+    padding: 12px 32px;
+    background: rgba(201, 164, 74, 0.04);
+    border-left: 3px solid var(--gold-soft);
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .tags-label {
+    color: var(--gold);
+    font-weight: 600;
+    margin-right: 6px;
+  }
+  .companion {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--gold-faint);
+  }
+  .companion h2 { margin-top: 0; }
+  .companion h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: var(--gold-bright);
+    font-size: 18px;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .companion p,
+  .companion li {
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .companion ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 8px 0 16px;
+  }
+  .companion li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .companion li::before {
+    content: "→";
+    color: var(--gold);
+    position: absolute;
+    left: 0;
+  }
+  code, .codeblock {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+    font-size: 13px;
+  }
+  code {
+    background: var(--bg-card);
+    border: 1px solid var(--gold-faint);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: var(--gold-bright);
+  }
+  .codeblock {
+    background: var(--bg-dark);
+    border: 1px solid var(--gold-soft);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 12px 0;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    line-height: 1.65;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--good);
+    color: var(--bg);
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--gold-faint);
+    color: var(--ink-faint);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  @media print {
+    body { background: white; color: #1a1a1a; }
+    .container { max-width: 100%; padding: 24px; }
+    h1, h2 { color: #8a6610; }
+    .post-body { background: #fafafa; border-color: #c9a44a; color: #1a1a1a; page-break-inside: avoid; }
+    .intro { background: #f5f0e0; }
+    .codeblock { background: #f5f5f5; color: #1a1a1a; }
+    .tags { background: #faf5e0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Marketing Copy Bank</h1>
+  <p class="subtitle">Nisaba Capital Charting — LinkedIn launch variants + companion content</p>
+  <p class="meta">Drafted 2026-05-12 · for future use across launch surfaces</p>
+
+  <div class="intro">
+    <strong>Purpose:</strong> Three LinkedIn post variants for the v12.2.0 ship, plus all the companion content (links, image, tagging, timing) that goes alongside whichever you use. Reusable for future launches — milestone releases, demo video drop, Nisaba Scribe ship, etc. Edit the version numbers + headline numbers and re-pitch.<br><br>
+    <strong>How to use:</strong> Pick a voice, paste the post body into LinkedIn, attach the recommended image, drop the link block in the first comment after posting. Best posting window is Tuesday–Thursday 8–10 AM or 4–6 PM Eastern.
+  </div>
+
+  <!-- OPTION A -->
+  <h2>Option A — Confident technical launch</h2>
+  <p class="option-meta">Results-forward · Recruiter-bait</p>
+  <p class="audience-line">Best for: technical recruiters, Rust/fintech ecosystem, fast scan readers</p>
+
+  <div class="post-body">30 days. 25,000 lines of Rust. +37.06% ROI in a live paper-trading simulator.
+
+Today I shipped <strong>Nisaba Terminal</strong> — a native Rust desktop financial terminal with a production-grade Hellenistic astrology engine.
+
+Built for my Pursuit NYC Fellowship Week 4 capstone. Solo. Zero compiler warnings, 140 tests, NASA-grade Swiss Ephemeris precision.
+
+Why astrology + finance?
+
+J.P. Morgan kept Evangeline Adams on retainer. W.D. Gann's planetary-cycle book was praised by the Wall Street Journal in 1924. Arch Crawford predicted the 1987 crash to the day — ranked #1 market timer in 2008 and 2009 by Hulbert Financial Digest.
+
+The lineage is documented. The engine was missing.
+
+Now it exists.
+
+Public beta. Download + try it (Windows). Source code public. Links in comments.</div>
+
+  <div class="tags"><span class="tags-label">Hashtags:</span>#Rust #Fintech #PursuitFellowship #BuildInPublic</div>
+
+
+  <!-- OPTION B -->
+  <h2>Option B — Story-driven (lineage hook)</h2>
+  <p class="option-meta">Brand-forward · Pure marketing punch</p>
+  <p class="audience-line">Best for: founders/investors, marketing-aware audiences, anyone who appreciates a strong hook</p>
+
+  <div class="post-body">"Millionaires don't use astrology. Billionaires do."
+
+Attributed to J.P. Morgan. Whether or not he said it — what's documented is that Morgan kept the most famous astrologer in America on retainer for investment advice.
+
+I built the tool he had to invent himself.
+
+<strong>Nisaba Terminal</strong> — named for the Sumerian goddess of writing, accounts, and patron of scribes. A native Rust desktop terminal that combines a Bloomberg-tier financial dashboard with a Hellenistic time-lord astrology engine. NASA-grade Swiss Ephemeris precision. GPU-accelerated 3D natal wheel. 30 days, solo, 25,000 lines of Rust, zero compiler warnings.
+
+The thesis isn't <em>believe</em>. It's <em>measure</em>. The paper-trading simulator is up +37.06% with the astrology layer enabled.
+
+Capstone for Pursuit NYC Fellowship · Week 4. Public beta · download in comments · GitHub public.</div>
+
+  <div class="tags"><span class="tags-label">Hashtags:</span>#Rust #Fintech #PursuitFellowship #FinancialAstrology</div>
+
+
+  <!-- OPTION C -->
+  <h2>Option C — Pursuit reflection<span class="badge">USED 2026-05-12</span></h2>
+  <p class="option-meta">Reflection-forward · Network-targeted</p>
+  <p class="audience-line">Best for: Pursuit alumni + instructors, growth-mindset audiences, recruiters who value learning</p>
+
+  <div class="post-body">Week 4 of the Pursuit Fellowship. Just shipped my capstone.
+
+<strong>Nisaba Terminal</strong> — a native Rust desktop financial terminal with a financial-astrology engine. 30 days, solo, 25,000 lines of code, 140 tests passing, zero compiler warnings.
+
+What I learned in this build window matters more than what I built:
+
+↪ Constraint forces clarity. 30 days meant zero shiny-object chasing — every decision had to compound.
+
+↪ Heterodox theses get faster engineering when you commit to them without apology. Financial astrology has a documented 100-year track record at the highest levels of Wall Street. I stopped explaining and started shipping.
+
+↪ Real-world packaging is its own discipline. The Windows installer alone took as long as a feature. SmartScreen, AUMID registration, per-machine vs per-user install — every step is a lesson nobody teaches in tutorials.
+
+↪ Brand decisions are technical decisions. The rebrand to "Nisaba Capital Charting" with a brand-family architecture (Engine / Terminal / Scribe / Atlas) was as deliberate as choosing Rust over Python.
+
+Public beta + downloadable installer in the comments.
+
+Endless gratitude to the @Pursuit cohort and instructors who made this possible.</div>
+
+  <div class="tags"><span class="tags-label">Hashtags:</span>#PursuitFellowship #Rust #Fintech #ShipIt</div>
+
+
+  <!-- COMPANION CONTENT -->
+  <div class="companion">
+    <h2>Companion content</h2>
+    <p>Use these with any post variant. Drop the link block in the first comment, not the post body — LinkedIn's algorithm penalizes external links in body.</p>
+
+    <h3>First comment (paste after posting)</h3>
+    <div class="codeblock">🌐 Landing page: https://nessaisling-lab.github.io/nisaba-site/
+💾 Download: https://github.com/nessaisling-lab/nisaba-capital-charting/releases/tag/v12.2.0
+🐙 GitHub: https://github.com/nessaisling-lab/nisaba-capital-charting
+
+Built with: Rust 2021 · Iced 0.14 · Swiss Ephemeris · SQLx + PostgreSQL · axum
+
+Capstone demo. Unsigned installer (SmartScreen will warn — More info → Run anyway).
+Source code public, audit at will.</div>
+
+    <h3>Image attachment</h3>
+    <p>The <code>paper-trail-37pct.jpg</code> screenshot is the highest-impact visual.</p>
+    <ul>
+      <li>File location: <code>docs/screenshots/paper-trail-37pct.jpg</code> in the code repo</li>
+      <li>Crop tight on the $137,055.11 portfolio value + "+37.06% ROI" header for maximum stopping power</li>
+      <li>Alternative: 15-30 sec screen recording of dashboard launching → Lagrange alert → toast firing → astrology tab. Native video outperforms images on LinkedIn by ~3x</li>
+    </ul>
+
+    <h3>Tag list</h3>
+    <ul>
+      <li><strong>@Pursuit</strong> — Pursuit NYC's LinkedIn page (verify exact handle on their company profile)</li>
+      <li>Individual instructors you want to acknowledge by name</li>
+      <li>Cohort members if reciprocal-tag culture exists in your batch</li>
+    </ul>
+
+    <h3>Posting time</h3>
+    <ul>
+      <li>Best windows: <strong>Tuesday–Thursday, 8–10 AM or 4–6 PM Eastern</strong></li>
+      <li>Worst: weekends, Friday afternoon</li>
+      <li>Avoid 12–1 PM lunch hour (lower engagement)</li>
+    </ul>
+
+    <h3>Engagement tactics</h3>
+    <ul>
+      <li>Reply to every comment in the first 60 minutes — boosts algorithmic reach</li>
+      <li>Don't edit the post for the first 30 minutes after posting (edits depress reach)</li>
+      <li>If a post pops, repost the same content 2–3 days later from a slightly different angle (technical vs personal vs result-forward)</li>
+      <li>Pin the post to your profile if it gets traction — converts profile visitors</li>
+    </ul>
+
+    <h3>Future remix ideas (when v12.3+, demo video, or Scribe mobile ships)</h3>
+    <ul>
+      <li>"Three weeks after the capstone — what shipped next" (progress signal)</li>
+      <li>"The video I owed you" (when demo video drops — reuse Option B story-arc)</li>
+      <li>"Nisaba Scribe — taking the terminal mobile" (mobile launch)</li>
+      <li>"What I learned shipping a desktop app to production" (technical retrospective)</li>
+      <li>"+50% ROI" or whatever milestone hits (replace the +37.06% number)</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <p>Nisaba Capital Charting · Marketing Copy Bank · 2026-05-12</p>
+    <p>This document lives at <code>C:\Users\Aisling Ld Pursuit\Documents\nisaba-marketing-copy-bank.html</code> — outside any repo. Open in browser to preview, paste any post body directly into LinkedIn. Save-as Word for an editable copy.</p>
+  </div>
+
+</div>
+</body>
+</html>

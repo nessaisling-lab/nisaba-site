@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nisaba Capital Charting — 3-minute demo video script. Timestamps + voiceover lines for production.">
+<meta property="og:title" content="Demo Video Script · Nisaba Capital Charting">
+<title>Demo Video Script · Nisaba Capital Charting</title>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="../shared/js/state.js" defer></script>
+<style>
+  .scene { background: var(--bg-card); border: 1px solid var(--gold-soft); border-radius: 10px; padding: 28px 32px; margin: 18px 0; max-width: 880px; }
+  .scene-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; border-bottom: 1px solid var(--gold-faint); padding-bottom: 10px; gap: 16px; flex-wrap: wrap; }
+  .scene-title { font-family: var(--font-display); font-size: 20px; color: var(--gold); font-weight: 600; }
+  .timestamp { font-family: 'JetBrains Mono', monospace; color: var(--gold-bright); font-size: 13px; letter-spacing: 1px; background: var(--bg-dark); padding: 4px 10px; border-radius: 4px; }
+  .scene .label { font-size: 11px; color: var(--ink-soft); letter-spacing: 2px; text-transform: uppercase; margin: 14px 0 6px; font-weight: 600; }
+  .scene .visual { color: var(--ink-soft); font-size: 14px; line-height: 1.55; padding-left: 14px; border-left: 2px solid var(--gold-faint); }
+  .scene .voiceover { color: var(--ink); font-family: var(--font-display); font-size: 16px; line-height: 1.6; padding-left: 14px; border-left: 2px solid var(--gold); font-style: italic; }
+  .scene .voiceover strong { color: var(--gold-bright); font-style: normal; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="container header-row"><a class="brand" href="../"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span></a><nav class="site-nav"><a href="../hub/">Hub</a><a href="../status/">Status</a><a href="../hub/roadmap.html">Roadmap</a><a href="../hub/investor-summary.html">Investors</a><a data-state-key="urls.repo" data-attr="href" href="#">GitHub</a></nav></div></header>
+
+<div class="container">
+
+  <header class="doc-header">
+    <span class="doc-badge">Production script · 3 minutes total</span>
+    <h1>Demo video script.</h1>
+    <p class="doc-subtitle">Six scenes, 30-second target each, with screen-capture directions and voiceover lines. For recording the walkthrough that fills the placeholder on the landing page.</p>
+    <p class="doc-meta">Total runtime: ~3:00 · v<span data-state-key="version"></span></p>
+  </header>
+
+  <section class="status-section">
+    <h2>Pre-record checklist</h2>
+    <ul style="max-width: 800px; line-height: 1.8;">
+      <li>Dashboard running cleanly (cargo run · v<span data-state-key="version"></span>)</li>
+      <li>AAPL selected (best demo ticker — Year of Venus + full Lifecycle data + +37% paper trail)</li>
+      <li>OBS Studio: 1920×1080, 60fps, NVENC encoder, audio levels set</li>
+      <li>Mic: USB or laptop built-in, quiet room, no background hum</li>
+      <li>Browser tab on landing page (for cutaway shots)</li>
+      <li>Three terminal windows queued (build success, cargo run, scraper logs)</li>
+    </ul>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 1 · The hook (0:00 — 0:20)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Hero · brand reveal + Morgan quote</span>
+        <span class="timestamp">0:00 — 0:20 · 20s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Black screen → fade to dashboard's 3D natal wheel rotating slowly (5s) → cut to landing page hero → cut back to dashboard's Astrology tab on AAPL.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">"Millionaires don't use astrology. <strong>Billionaires do.</strong>" Attributed to J.P. Morgan. Whether or not he said it, what's documented is this — Morgan kept the most famous astrologer in America on retainer for investment advice. This is the tool he had to invent himself.</p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 2 · Universe Explorer (0:20 — 0:50)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Universe tab walkthrough</span>
+        <span class="timestamp">0:20 — 0:50 · 30s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Click Universe tab. Highlight the sector heatmap (3s). Click a sector to filter. Sort by Lagrange score descending. Hover a row to show the score breakdown tooltip.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">2,112 tickers, scored across six factors. <strong>Lagrange composite</strong> — financials, macro alignment, sentiment, short interest, astrology, concordance. One number per ticker. Sortable, filterable, hover-explained.</p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 3 · Overview + Lagrange (0:50 — 1:30)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Overview tab walkthrough</span>
+        <span class="timestamp">0:50 — 1:30 · 40s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Click AAPL row. Land on Overview tab. Show all five gauges. Hover each to reveal explainer tooltip. Pan to candlestick chart. Show the Lagrange composite badge.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">Pick a ticker — here, AAPL. Overview tab shows five gauges. Each one is explained on hover. The Lagrange composite at the top tells you whether the six factors agree — and what to do about it.</p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 4 · Astrology engine (1:30 — 2:10)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Astrology tab + 3D natal wheel</span>
+        <span class="timestamp">1:30 — 2:10 · 40s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Click Astrology tab. Linger on rotating 3D natal wheel (5s). Hover a planet to show Sabian symbol tooltip. Hover an aspect line to show the orb + applying/separating annotation. Pan to Year of Venus badge + Lifecycle section.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">This is the engine Bloomberg doesn't have. Swiss Ephemeris precision. Sub-arcsecond planetary positions. Five Hellenistic time-lord systems — profections, solar returns, planetary returns, secondary progressions, decans. Every aspect explained. Every degree sourced.</p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 5 · The proof (2:10 — 2:40)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Paper Trail · +37.06% ROI</span>
+        <span class="timestamp">2:10 — 2:40 · 30s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Click Paper Trail tab. Zoom on the $137,055.11 portfolio value + +37.06% badge. Show the trade history table — highlight ABSI +50.63%, BUUU +26.60%. Cut to the strategy toggle showing astrology enabled.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">The thesis isn't <em>believe</em>. It's <em>measure</em>. Live paper-trading simulator. Hundred thousand starting capital. Currently <strong>+<span data-state-key="stats.roiPercent" data-format="percent"></span></strong>. Astrology is one of six inputs. Disable it in settings and the same sim re-runs without it — falsifiable, reproducible.</p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Scene 6 · The close (2:40 — 3:00)</h2>
+    <div class="scene">
+      <div class="scene-header">
+        <span class="scene-title">Roadmap + CTA</span>
+        <span class="timestamp">2:40 — 3:00 · 20s</span>
+      </div>
+      <p class="label">Visual</p>
+      <p class="visual">Cut to landing page roadmap section. Pan across brand-family timeline (Terminal shipped → Scribe planned → Atlas/Codex/Almanac future). End on download button.</p>
+      <p class="label">Voiceover</p>
+      <p class="voiceover">Nisaba Terminal is shipped. Scribe is next — mobile. Atlas, Codex, Almanac follow. The lineage is documented. The engine is built. Don't believe — <strong>measure.</strong></p>
+    </div>
+  </section>
+
+  <section class="status-section">
+    <h2>Production tips</h2>
+    <ul style="max-width: 800px; line-height: 1.8;">
+      <li><strong>Record voiceover separately</strong>, sync to video in edit. Better audio control + retakes are easier.</li>
+      <li><strong>30-second target per scene.</strong> If a scene runs over, cut the voiceover, not the visual.</li>
+      <li><strong>Cuts between scenes:</strong> hard cut, no fade. Pace matters.</li>
+      <li><strong>End on the dashboard, not the landing page.</strong> Make the last frame the product, not the marketing.</li>
+      <li><strong>Upload as unlisted</strong> first. Share for cohort review. Flip to public once polished.</li>
+      <li><strong>Embed via lite-youtube-embed</strong> in the landing page's video placeholder.</li>
+    </ul>
+  </section>
+
+  <section class="status-section">
+    <h2>Format-specific cuts</h2>
+    <ul style="max-width: 800px; line-height: 1.8;">
+      <li><strong>YouTube Shorts (60s):</strong> Scenes 1 + 4 + 5 only. Compress.</li>
+      <li><strong>LinkedIn (3 min):</strong> Full script above.</li>
+      <li><strong>Conference talk (5 min):</strong> Add Scene 3.5 (Backtest engine) + extend Scene 4 to show 5 time-lord systems individually.</li>
+      <li><strong>Capstone presentation (10 min):</strong> Pause after Scene 5 for live Q&A. Scene 6 becomes the wrap.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer class="site-footer"><div class="container footer-row"><div class="footer-brand"><span class="brand-mark">✦</span><span class="brand-name">Nisaba Capital Charting</span><p class="footer-tagline" data-state-key="tagline"></p></div><div class="footer-meta"><p>Built by <strong data-state-key="author.name"></strong></p><p><a href="./">← Pitch variants</a> · <a href="../hub/">Hub</a></p></div></div></footer>
+</body>
+</html>
